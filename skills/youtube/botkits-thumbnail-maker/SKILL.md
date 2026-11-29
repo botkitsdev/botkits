@@ -3,8 +3,9 @@ name: botkits-thumbnail-maker
 description: >-
   Use this when you need to make or revise a YouTube thumbnail. It picks
   a composition, writes a tool-agnostic prompt, and renders 1280×720 with
-  the first available image tool, plus an A/B pair and a pass/fail check.
-  Text is 2 or 3 big words, never a "NO ___?" question.
+  the first available image tool, plus an A/B pair (one image if made for
+  kids) and a pass/fail check. Text is 2 or 3 big words, never a "NO ___?"
+  question.
 license: MIT
 ---
 # YouTube thumbnail maker
@@ -38,6 +39,7 @@ Mood: (for example, calm, bright, high-energy)
 Logo: yes or no, max size, placement (never in the timestamp zone)
 Words we always use:
 Words we never use:
+Made for kids: yes or no
 Other hard limits:
 ```
 
@@ -45,7 +47,7 @@ If any field is empty and it would change the picture, ask once, then continue w
 
 ## 3. Pick a composition
 
-Choose one pattern for variant A and a different pattern for variant B. Pick from the list below. Name the pattern in the prompt and in the return file. Do not start from a vague "make a good thumbnail" request.
+If the brand lock says the video is made for kids, pick one pattern only. Otherwise choose one pattern for variant A and a different pattern for variant B. Pick from the list below. Name the pattern in the prompt and in the return file. Do not start from a vague "make a good thumbnail" request.
 
 **Unlikely setup.** A familiar object or action sits in a situation that looks like it should not work. Use when the video shows a surprising feat or result.
 
@@ -129,7 +131,9 @@ The method above does not change with the tool. Only the call does.
 
 ## 8. Render A and B
 
-Render two variants.
+If the video is made for kids, render one thumbnail, not an A/B pair. Read this from the brand lock, or from the YouTube setting if the user has already set it. If the lock is still empty after you ask once, treat it as a standard video and make the A/B pair. YouTube Studio's Test and compare is not available for made-for-kids videos, and kids channels do not swap thumbnails after publish. Pick one pattern from step 3. Export one 1280×720 file. After the video is live, read the 7-day result in YouTube Studio once. Do not invent a target. Do not run a thumbnail test or prepare a swap.
+
+Otherwise, render two variants.
 
 - A and B must use different patterns from step 3. A recolour, a crop, or a font swap of the same layout is not a second variant.
 - Both keep the same promise and the same brand lock.
@@ -139,11 +143,11 @@ Render two variants.
 
 After each render, read the words on the image and compare them to the planned words from step 4 (or the words in the prompt spec). If the tool garbles, misspells, drops, or adds letters, do not ship that file. Re-render the same prompt with no on-image text. Keep the subject, pattern, and brand lock. Then add the planned words in code, for example with Pillow, ImageMagick, or HTML-to-PNG. Use a bold font and a high-contrast stroke or shadow so the words still read in grayscale. Place them per the prompt spec, and keep the bottom-right timestamp zone empty. Then run the pass/fail check in step 9 again. Record that the words were added in code.
 
-After the video is live, compare click-through rate for A and B in YouTube Studio. Do not invent a target. Keep the winner. If both sit below the channel's usual rate for this type of video, try a third pattern rather than tweaking colour only.
+If the video is not made for kids, after it is live, compare click-through rate for A and B in YouTube Studio. Do not invent a target. Keep the winner. If both sit below the channel's usual rate for this type of video, try a third pattern rather than tweaking colour only.
 
 ## 9. Pass / fail check
 
-Shrink each variant to 320×180 (the size of a thumb on a phone) and also view it in grayscale. Then mark every line. If any line is fail, do not ship that variant. Fix it and run the list again.
+Shrink each image to 320×180 (the size of a thumb on a phone) and also view it in grayscale. Then mark every line. If any line is fail, do not ship that image. Fix it and run the list again.
 
 | Check | Pass | Fail |
 | --- | --- | --- |
@@ -158,19 +162,19 @@ Shrink each variant to 320×180 (the size of a thumb on a phone) and also view i
 | Brand lock | Palette, subject, and banned words are honoured | A lock field is broken |
 | Promise | The picture is true to the video | It teases something the video does not show |
 | Generator | The tool used is named | The tool is missing or guessed |
-| A/B | A and B use different patterns | They are the same layout in a new coat |
+| A/B | Standard video: A and B use different patterns. Made-for-kids video: exactly one thumbnail | Standard video: the same layout in a new coat. Made-for-kids video: an A/B pair was made |
 
 ## 10. Return
 
 Return, in this order:
 
 1. The promise line.
-2. The brand lock you used (or a note that it is still empty).
-3. Variant A: pattern, exact words, file path, generator, and whether the words were added in code.
-4. Variant B: pattern, exact words, file path, generator, and whether the words were added in code.
-5. The pass/fail table for both.
-6. The one you recommend to upload first, in one line.
-7. A reminder to read click-through rate in YouTube Studio after publish, and not to invent a target.
+2. The brand lock you used (or a note that it is still empty), including made for kids: yes or no.
+3. If the video is made for kids: the one thumbnail (pattern, exact words, file path, generator, and whether the words were added in code). Otherwise, variant A with those same fields.
+4. If the video is not made for kids: variant B with the same fields. Skip this line for a made-for-kids video.
+5. The pass/fail table for each image.
+6. For a standard video, the one you recommend to upload first, in one line. For a made-for-kids video, say that this is the single thumbnail.
+7. For a standard video, a reminder to compare click-through rate for A and B in YouTube Studio after publish, and not to invent a target. For a made-for-kids video, a reminder to read the 7-day result once, and not to run a thumbnail test or swap the image.
 
 ## Limits
 
