@@ -9,13 +9,13 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/botkitsdev/botkits?labelColor=14181B&color=2340C4" alt="MIT license"></a>
   <a href="https://github.com/botkitsdev/botkits/stargazers"><img src="https://img.shields.io/github/stars/botkitsdev/botkits?style=flat&labelColor=14181B&color=F6F7F3" alt="GitHub stars"></a>
-  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-42-F6F7F3?labelColor=14181B" alt="42 skills"></a>
+  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-43-F6F7F3?labelColor=14181B" alt="43 skills"></a>
   <a href="https://botkits.dev"><img src="https://img.shields.io/badge/botkits.dev-2340C4?labelColor=14181B&color=2340C4" alt="botkits.dev"></a>
 </p>
 
 # Skills your bots can run today
 
-Open SKILL.md folders for Claude, ChatGPT, Codex, Cursor, Gemini, Copilot and Grok Bot. 42 skills, used daily by my own Grok Bots. MIT.
+Open SKILL.md folders for Claude, ChatGPT, Codex, Cursor, Gemini, Copilot and Grok Bot. 43 skills, used daily by my own Grok Bots. MIT.
 
 <p align="center">
   <a href="https://botkits.dev">Browse on botkits.dev</a>
@@ -33,7 +33,7 @@ Install guides and skill pages: [botkits.dev](https://botkits.dev)
   <img src="assets/demo.gif" alt="Terminal demo: npx skills add botkitsdev/botkits, then a bot loads botkits-no-ai-slop/SKILL.md when the task matches." width="800">
 </p>
 
-[Top 3](#top-3) · [Quick start](#quick-start) · [Use it in](#use-it-in) · [Start here](#start-here) · [All 42 skills](#all-skills) · [Bots](#bots) · [Renamed skills](#renamed-skills) · [How a skill is used](#how-a-skill-is-used) · [Tool requirements](#tool-requirements) · [Premium](#premium) · [Contribute](#contribute) · [Inspired by](#inspired-by) · [License](#license)
+[Top 3](#top-3) · [Quick start](#quick-start) · [Use it in](#use-it-in) · [Start here](#start-here) · [All 43 skills](#all-skills) · [Bots](#bots) · [Renamed skills](#renamed-skills) · [How a skill is used](#how-a-skill-is-used) · [Tool requirements](#tool-requirements) · [Premium](#premium) · [Contribute](#contribute) · [Inspired by](#inspired-by) · [License](#license)
 
 ## Top 3
 
@@ -67,7 +67,7 @@ npx skills add botkitsdev/botkits
 
 To install one skill, add `--skill` and its folder name, for example `npx skills add botkitsdev/botkits --skill botkits-no-ai-slop`. Run `npx skills add botkitsdev/botkits --list` to see them all.
 
-For all 42 skills, download the [ZIP](https://github.com/botkitsdev/botkits/archive/refs/heads/main.zip), or clone the repo:
+For all 43 skills, download the [ZIP](https://github.com/botkitsdev/botkits/archive/refs/heads/main.zip), or clone the repo:
 
 ```sh
 git clone https://github.com/botkitsdev/botkits.git
@@ -83,7 +83,7 @@ Free skills I use daily to run my 3 YouTube channels. My bots run on Grok Bot. T
 
 Made by Dani Acosta. Follow on X: [@DaniAcostaAI](https://x.com/DaniAcostaAI)
 
-42 skills and 2 bot packs, for writing, design, code, MCP servers, SEO, ads, YouTube research and planning, video, images, and bot routines. Give your bot a clear process for the job you need done.
+43 skills and 2 bot packs, for writing, design, code, MCP servers, SEO, ads, YouTube research and planning, video, images, and bot routines. Give your bot a clear process for the job you need done.
 
 Every skill is Dani's own version, inspired by several public references rather than copied from one. Each is a single readable `SKILL.md`. The rewritten skills end with what inspired them, what those references were missing, and what this version adds.
 
@@ -125,6 +125,7 @@ Some bot and engineering skills use Grok Bot tools. As written, they need Grok B
 | Find what wins in a YouTube niche before planning videos | [botkits-youtube-niche-report](skills/youtube/botkits-youtube-niche-report/) |
 | Set up a YouTube growth coach bot | [botkits-youtube-growth-coach](bots/botkits-youtube-growth-coach/) |
 | Make a YouTube thumbnail image | [botkits-thumbnail-maker](skills/youtube/botkits-thumbnail-maker/) |
+| Write a YouTube title from a format family | [botkits-youtube-title-formats](skills/youtube/botkits-youtube-title-formats/) |
 
 ### Prefer the originals?
 
@@ -223,6 +224,7 @@ updates. Show the evidence. Propose changes before applying them.
 | [botkits-channel-performance-page](skills/youtube/botkits-channel-performance-page/) | Turn one YouTube Studio CSV export into a visual page: totals, Shorts "% stayed" bars and long-video CTR bars. Ships with a made-up sample export. |
 | [botkits-youtube-monetization-plan](skills/youtube/botkits-youtube-monetization-plan/) | Size the gap to the YouTube Partner Program thresholds, check your weekly pace, and write a week-by-week plan with a review rule. No promised date. |
 | [botkits-youtube-title-thumbnail-set](skills/youtube/botkits-youtube-title-thumbnail-set/) | Write 10 honest titles and 3 thumbnail concepts for one video, score them, and pick a pair. |
+| [botkits-youtube-title-formats](skills/youtube/botkits-youtube-title-formats/) | Write a YouTube title from a format family, gate it against YouTube Help, and prepare options for a Studio A/B test scored by watch time. |
 | [botkits-thumbnail-maker](skills/youtube/botkits-thumbnail-maker/) | Make a 1280×720 YouTube thumbnail with the first available image tool, a named composition, 2 or 3 words, and an A/B pass/fail check. |
 
 ### Video
@@ -372,6 +374,7 @@ Each skill here is written from scratch in our own words, drawing on several ref
 - **botkits-shorts-reframe:** inspired by [FFmpeg crop filter documentation](https://ffmpeg.org/ffmpeg-filters.html#crop) and the [mediacodec.dev crop guide](https://mediacodec.dev/how-to/crop-video/).
 - **botkits-system-design-explorer:** Dani's own system design explorer (private), rewritten as a standalone skill with a made-up example system. Also draws on [Ben Shneiderman's "The Eyes Have It"](https://doi.org/10.1109/VL.1996.545307) and the [C4 model's notation guide](https://c4model.com/diagrams/notation).
 - **botkits-youtube-channel-analysis:** inspired by [1of10's competitor guide](https://1of10.com/blog/find-youtube-competitors/), [Bomx's outlier playbook](https://github.com/Bomx/viral-agent-1of10/blob/main/OUTLIER_PLAYBOOK.md), two YouTube Help pages on [CTR and impressions](https://support.google.com/youtube/answer/16767369) and [video reach](https://support.google.com/youtubecreatorstudio/answer/9314355), [ReachMath's RPM by niche](https://reachmath.com/data/youtube-rpm-by-niche/), [Autonolab's packaging guide](https://blog.autonolab.com/blog/2025-07-06-the-packaging-doctrine-thumbnail-title-systems-used-by-viral-operators/), the [YouTube Data API quota table](https://developers.google.com/youtube/data/determine_quota_cost) and [ViewStats' Competitors tool](https://viewstats.zendesk.com/hc/en-us/articles/28242057319707-Competitors-Tool), all read on 28 Nov 2026.
+- **botkits-youtube-title-formats:** inspired by YouTube Help pages on [thumbnail and title tips](https://support.google.com/youtube/answer/12340300), [edit video settings](https://support.google.com/youtube/answer/57404) (100-character title limit), [A/B tests](https://support.google.com/youtube/answer/16391400), the [spam policy](https://support.google.com/youtube/answer/2801973) and the [performance FAQ](https://support.google.com/youtube/answer/141805), the [MrBeast production memo](https://sambharia.com/assets/mrbeast-production-memo.pdf), and [Autonolab's packaging guide](https://blog.autonolab.com/blog/2025-07-06-the-packaging-doctrine-thumbnail-title-systems-used-by-viral-operators/), all read on 29 Nov 2026.
 - **botkits-video-plan-page:** Dani's own storytelling-video plan page (private channel repo, PR #204), rewritten as a standalone skill.
 - **botkits-x-article, botkits-chatgpt-images-browser-playbook:** Dani's own workflows; no outside source verified.
 
