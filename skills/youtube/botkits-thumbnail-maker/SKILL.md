@@ -3,8 +3,9 @@ name: botkits-thumbnail-maker
 description: >-
   Use this when you need to make or revise a YouTube thumbnail. It picks
   a composition, writes a tool-agnostic prompt, and renders 1280×720 with
-  the first available image tool, plus an A/B pair and a pass/fail check.
-  Text is 2 or 3 big words, never a "NO ___?" question.
+  the first available image tool, plus one thumbnail (or an A/B pair only
+  when Made for kids is no) and a pass/fail check. Text is 2 or 3 big
+  words, never a "NO ___?" question.
 license: MIT
 ---
 # YouTube thumbnail maker
@@ -38,14 +39,15 @@ Mood: (for example, calm, bright, high-energy)
 Logo: yes or no, max size, placement (never in the timestamp zone)
 Words we always use:
 Words we never use:
+Made for kids: yes or no
 Other hard limits:
 ```
 
-If any field is empty and it would change the picture, ask once, then continue with what you have. Do not borrow another channel's colours, face, or mascot.
+If any field is empty and it would change the picture, ask once, then continue with what you have. Do not borrow another channel's colours, face, or mascot. If Made for kids is empty or missing after that ask, make one thumbnail and do not run an A/B test. Make an A/B pair only when Made for kids is no.
 
 ## 3. Pick a composition
 
-Choose one pattern for variant A and a different pattern for variant B. Pick from the list below. Name the pattern in the prompt and in the return file. Do not start from a vague "make a good thumbnail" request.
+Make an A/B pair of patterns only when Made for kids is no. If the field is yes, empty, or missing, pick one pattern only. Pick from the list below. Name the pattern in the prompt and in the return file. Do not start from a vague "make a good thumbnail" request.
 
 **Unlikely setup.** A familiar object or action sits in a situation that looks like it should not work. Use when the video shows a surprising feat or result.
 
@@ -129,7 +131,11 @@ The method above does not change with the tool. Only the call does.
 
 ## 8. Render A and B
 
-Render two variants.
+Make an A/B pair only when Made for kids is no. Read this from the brand lock, or from the YouTube setting if the user has already set it. If the field is yes, empty, or missing, render one thumbnail, not an A/B pair. Ask once if the field is empty. After that ask, an empty or missing field still means one thumbnail and no test. A test on a kids video can risk a ban. Skipping a test on a standard video only loses one comparison.
+
+YouTube Studio's Test and compare is not available for made-for-kids videos, and kids channels do not swap thumbnails after publish. When you render one thumbnail, pick one pattern from step 3. Export one 1280×720 file. After the video is live, read the 7-day result in YouTube Studio once. Do not invent a target. Do not run a thumbnail test or prepare a swap.
+
+When Made for kids is no, render two variants.
 
 - A and B must use different patterns from step 3. A recolour, a crop, or a font swap of the same layout is not a second variant.
 - Both keep the same promise and the same brand lock.
@@ -139,11 +145,11 @@ Render two variants.
 
 After each render, read the words on the image and compare them to the planned words from step 4 (or the words in the prompt spec). If the tool garbles, misspells, drops, or adds letters, do not ship that file. Re-render the same prompt with no on-image text. Keep the subject, pattern, and brand lock. Then add the planned words in code, for example with Pillow, ImageMagick, or HTML-to-PNG. Use a bold font and a high-contrast stroke or shadow so the words still read in grayscale. Place them per the prompt spec, and keep the bottom-right timestamp zone empty. Then run the pass/fail check in step 9 again. Record that the words were added in code.
 
-After the video is live, compare click-through rate for A and B in YouTube Studio. Do not invent a target. Keep the winner. If both sit below the channel's usual rate for this type of video, try a third pattern rather than tweaking colour only.
+If Made for kids is no, after the video is live, compare click-through rate for A and B in YouTube Studio. Do not invent a target. Keep the winner. If both sit below the channel's usual rate for this type of video, try a third pattern rather than tweaking colour only.
 
 ## 9. Pass / fail check
 
-Shrink each variant to 320×180 (the size of a thumb on a phone) and also view it in grayscale. Then mark every line. If any line is fail, do not ship that variant. Fix it and run the list again.
+Shrink each image to 320×180 (the size of a thumb on a phone) and also view it in grayscale. Then mark every line. If any line is fail, do not ship that image. Fix it and run the list again.
 
 | Check | Pass | Fail |
 | --- | --- | --- |
@@ -158,19 +164,19 @@ Shrink each variant to 320×180 (the size of a thumb on a phone) and also view i
 | Brand lock | Palette, subject, and banned words are honoured | A lock field is broken |
 | Promise | The picture is true to the video | It teases something the video does not show |
 | Generator | The tool used is named | The tool is missing or guessed |
-| A/B | A and B use different patterns | They are the same layout in a new coat |
+| A/B | Made for kids is no: A and B use different patterns. Made for kids is yes, empty, or missing: exactly one thumbnail | Made for kids is no: the same layout in a new coat. Made for kids is yes, empty, or missing: an A/B pair was made |
 
 ## 10. Return
 
 Return, in this order:
 
 1. The promise line.
-2. The brand lock you used (or a note that it is still empty).
-3. Variant A: pattern, exact words, file path, generator, and whether the words were added in code.
-4. Variant B: pattern, exact words, file path, generator, and whether the words were added in code.
-5. The pass/fail table for both.
-6. The one you recommend to upload first, in one line.
-7. A reminder to read click-through rate in YouTube Studio after publish, and not to invent a target.
+2. The brand lock you used (or a note that it is still empty), including made for kids: yes, no, or empty.
+3. If Made for kids is no: variant A (pattern, exact words, file path, generator, and whether the words were added in code). Otherwise the one thumbnail with those same fields.
+4. If Made for kids is no: variant B with the same fields. Skip this line when the field is yes, empty, or missing.
+5. The pass/fail table for each image.
+6. If Made for kids is no, the one you recommend to upload first, in one line. Otherwise, say that this is the single thumbnail.
+7. If Made for kids is no, a reminder to compare click-through rate for A and B in YouTube Studio after publish, and not to invent a target. Otherwise, a reminder to read the 7-day result once, and not to run a thumbnail test or swap the image.
 
 ## Limits
 
