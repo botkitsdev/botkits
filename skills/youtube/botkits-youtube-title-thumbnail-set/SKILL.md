@@ -45,6 +45,8 @@ Spread them over these shapes so the 10 are not one idea in 10 coats:
 9. A name or object that is the star of the video.
 10. Your own pick.
 
+You can pick stronger shapes from [botkits-youtube-title-formats](../botkits-youtube-title-formats/) first, then still write 10 titles here and score the pair. Keep more than one family in the set.
+
 Rules for every title:
 
 - True. The video shows it. Strike any title that promises something later than the first third of the video.
@@ -100,6 +102,6 @@ Return, in this order:
 
 ## Limits
 
-- It does not make the image. Hand a chosen concept to an image tool or a designer.
+- It does not make the image. Hand a chosen concept to [botkits-thumbnail-maker](../botkits-thumbnail-maker/).
 - It does not read live YouTube data. Click rates and results come from the user's Studio.
 - A good pair does not rescue a video that breaks its own promise.
