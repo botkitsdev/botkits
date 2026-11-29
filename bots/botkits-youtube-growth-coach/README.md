@@ -2,7 +2,7 @@
 
 # botkits-youtube-growth-coach
 
-A YouTube growth coach bot: it studies what wins in a niche, writes an honest pace plan to the Partner Program thresholds, and picks a title and thumbnail pair for one video.
+A YouTube growth coach bot: it studies what wins in a niche, writes an honest pace plan to the Partner Program thresholds, picks a title and thumbnail pair for one video, and makes the thumbnail image.
 
 Use this when you want one bot for those three jobs, instead of loading the skills one by one.
 
@@ -15,6 +15,7 @@ The pack names these skills, already in this repo:
 - [botkits-youtube-niche-report](../../skills/youtube/botkits-youtube-niche-report/)
 - [botkits-youtube-monetization-plan](../../skills/youtube/botkits-youtube-monetization-plan/)
 - [botkits-youtube-title-thumbnail-set](../../skills/youtube/botkits-youtube-title-thumbnail-set/)
+- [botkits-thumbnail-maker](../../skills/youtube/botkits-thumbnail-maker/)
 - [botkits-shorts-reframe](../../skills/video/botkits-shorts-reframe/)
 
 To install one skill: `npx skills add botkitsdev/botkits --skill <skill-name>`.
@@ -24,6 +25,7 @@ To install one skill: `npx skills add botkitsdev/botkits --skill <skill-name>`.
 - Studies the niche with a report scored against each channel's own median, then plans topics from that.
 - Sizes the gap to the official Partner Program thresholds, checks the pace against your weekly hours, and writes a week-by-week plan. It does not promise a date or an income.
 - Writes 10 honest titles and 3 thumbnail concepts for one video, scores them, and asks you to pick a pair on a card.
+- Once a concept is picked, makes a 1280×720 thumbnail with botkits-thumbnail-maker and returns an A/B pair with a pass/fail check.
 - Reframes a 16:9 video to a 1080×1920 Short when that is part of the plan.
 - Optional Monday review of the four pace numbers. It stays silent when you are on track and nothing new showed up.
 - It does not upload, buy views, run ads, post on other networks, write a full script or edit the film.
@@ -36,7 +38,7 @@ You have 120 subscribers, 300 watch hours and 5 hours a week. The plan so far is
 
 ### After
 
-The bot writes a pace plan that says what each video would need to earn, marks the result as a stretch or not in this window, and waits for you to pick a route on a card. For the next video it returns a ranked title and thumbnail set and asks you to pick a pair. This is a made-up example.
+The bot writes a pace plan that says what each video would need to earn, marks the result as a stretch or not in this window, and waits for you to pick a route on a card. For the next video it returns a ranked title and thumbnail set, asks you to pick a pair, and then makes the thumbnail image. This is a made-up example.
 
 ## Use it in
 

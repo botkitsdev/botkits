@@ -100,6 +100,6 @@ Return, in this order:
 
 ## Limits
 
-- It does not make the image. Hand a chosen concept to an image tool or a designer.
+- It does not make the image. Hand a chosen concept to [botkits-thumbnail-maker](../botkits-thumbnail-maker/).
 - It does not read live YouTube data. Click rates and results come from the user's Studio.
 - A good pair does not rescue a video that breaks its own promise.

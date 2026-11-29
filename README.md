@@ -9,13 +9,13 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/botkitsdev/botkits?labelColor=14181B&color=2340C4" alt="MIT license"></a>
   <a href="https://github.com/botkitsdev/botkits/stargazers"><img src="https://img.shields.io/github/stars/botkitsdev/botkits?style=flat&labelColor=14181B&color=F6F7F3" alt="GitHub stars"></a>
-  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-41-F6F7F3?labelColor=14181B" alt="41 skills"></a>
+  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-42-F6F7F3?labelColor=14181B" alt="42 skills"></a>
   <a href="https://botkits.dev"><img src="https://img.shields.io/badge/botkits.dev-2340C4?labelColor=14181B&color=2340C4" alt="botkits.dev"></a>
 </p>
 
 # Skills your bots can run today
 
-Open SKILL.md folders for Claude, ChatGPT, Codex, Cursor, Gemini, Copilot and Grok Bot. 41 skills, used daily by my own Grok Bots. MIT.
+Open SKILL.md folders for Claude, ChatGPT, Codex, Cursor, Gemini, Copilot and Grok Bot. 42 skills, used daily by my own Grok Bots. MIT.
 
 <p align="center">
   <a href="https://botkits.dev">Browse on botkits.dev</a>
@@ -33,7 +33,7 @@ Install guides and skill pages: [botkits.dev](https://botkits.dev)
   <img src="assets/demo.gif" alt="Terminal demo: npx skills add botkitsdev/botkits, then a bot loads botkits-no-ai-slop/SKILL.md when the task matches." width="800">
 </p>
 
-[Top 3](#top-3) · [Quick start](#quick-start) · [Use it in](#use-it-in) · [Start here](#start-here) · [All 41 skills](#all-skills) · [Bots](#bots) · [Renamed skills](#renamed-skills) · [How a skill is used](#how-a-skill-is-used) · [Tool requirements](#tool-requirements) · [Premium](#premium) · [Contribute](#contribute) · [Inspired by](#inspired-by) · [License](#license)
+[Top 3](#top-3) · [Quick start](#quick-start) · [Use it in](#use-it-in) · [Start here](#start-here) · [All 42 skills](#all-skills) · [Bots](#bots) · [Renamed skills](#renamed-skills) · [How a skill is used](#how-a-skill-is-used) · [Tool requirements](#tool-requirements) · [Premium](#premium) · [Contribute](#contribute) · [Inspired by](#inspired-by) · [License](#license)
 
 ## Top 3
 
@@ -67,7 +67,7 @@ npx skills add botkitsdev/botkits
 
 To install one skill, add `--skill` and its folder name, for example `npx skills add botkitsdev/botkits --skill botkits-no-ai-slop`. Run `npx skills add botkitsdev/botkits --list` to see them all.
 
-For all 41 skills, download the [ZIP](https://github.com/botkitsdev/botkits/archive/refs/heads/main.zip), or clone the repo:
+For all 42 skills, download the [ZIP](https://github.com/botkitsdev/botkits/archive/refs/heads/main.zip), or clone the repo:
 
 ```sh
 git clone https://github.com/botkitsdev/botkits.git
@@ -83,7 +83,7 @@ Free skills I use daily to run my 3 YouTube channels. My bots run on Grok Bot. T
 
 Made by Dani Acosta. Follow on X: [@DaniAcostaAI](https://x.com/DaniAcostaAI)
 
-41 skills and 2 bot packs, for writing, design, code, MCP servers, SEO, ads, YouTube research and planning, video, images, and bot routines. Give your bot a clear process for the job you need done.
+42 skills and 2 bot packs, for writing, design, code, MCP servers, SEO, ads, YouTube research and planning, video, images, and bot routines. Give your bot a clear process for the job you need done.
 
 Every skill is Dani's own version, inspired by several public references rather than copied from one. Each is a single readable `SKILL.md`. The rewritten skills end with what inspired them, what those references were missing, and what this version adds.
 
@@ -124,6 +124,7 @@ Some bot and engineering skills use Grok Bot tools. As written, they need Grok B
 | Get better leads from automated ad campaigns | [botkits-whetstone-signal](skills/ads/botkits-whetstone-signal/) |
 | Find what wins in a YouTube niche before planning videos | [botkits-youtube-niche-report](skills/youtube/botkits-youtube-niche-report/) |
 | Set up a YouTube growth coach bot | [botkits-youtube-growth-coach](bots/botkits-youtube-growth-coach/) |
+| Make a YouTube thumbnail image | [botkits-thumbnail-maker](skills/youtube/botkits-thumbnail-maker/) |
 
 ### Prefer the originals?
 
@@ -222,6 +223,7 @@ updates. Show the evidence. Propose changes before applying them.
 | [botkits-channel-performance-page](skills/youtube/botkits-channel-performance-page/) | Turn one YouTube Studio CSV export into a visual page: totals, Shorts "% stayed" bars and long-video CTR bars. Ships with a made-up sample export. |
 | [botkits-youtube-monetization-plan](skills/youtube/botkits-youtube-monetization-plan/) | Size the gap to the YouTube Partner Program thresholds, check your weekly pace, and write a week-by-week plan with a review rule. No promised date. |
 | [botkits-youtube-title-thumbnail-set](skills/youtube/botkits-youtube-title-thumbnail-set/) | Write 10 honest titles and 3 thumbnail concepts for one video, score them, and pick a pair. |
+| [botkits-thumbnail-maker](skills/youtube/botkits-thumbnail-maker/) | Make a 1280×720 YouTube thumbnail with the first available image tool, a named composition, 2 or 3 words, and an A/B pass/fail check. |
 
 ### Video
 
@@ -257,7 +259,7 @@ A bot is a pack: a persona, the skills it uses, optional routines, and a short g
 | Bot | What it does |
 | --- | --- |
 | [botkits-agent-tooling-coach](bots/botkits-agent-tooling-coach/) | Review an agent's tools, plan how it wakes on events, and check a skill or model change before it goes live. It does not turn anything on. |
-| [botkits-youtube-growth-coach](bots/botkits-youtube-growth-coach/) | Study a niche, plan an honest pace to the Partner Program thresholds, and pick a title and thumbnail pair. It does not upload or promise a date. |
+| [botkits-youtube-growth-coach](bots/botkits-youtube-growth-coach/) | Study a niche, plan an honest pace to the Partner Program thresholds, pick a title and thumbnail pair, and make the thumbnail image. It does not upload or promise a date. |
 
 ## Renamed skills
 
@@ -325,6 +327,7 @@ The instructions are plain Markdown. Some workflows need more than a chat window
 - `botkits-system-design-explorer` writes one static HTML file. Its review step uses a headless browser (Playwright) for screenshots when one is available.
 - `botkits-video-plan-page` runs one Python 3 script. Pillow is optional (it shrinks embedded images); the tests' browser check needs Playwright and skips without it.
 - The image playbook needs browser control and a signed-in ChatGPT session with image generation available.
+- `botkits-thumbnail-maker` needs one image tool from its list (the bot's own image tool, ChatGPT Images in the browser, Codex, Gemini, the Grok / xAI image API, or an image MCP). It does not need a particular one.
 - Search, publishing, and design tasks need the relevant browser, connector, or project access.
 
 Other agents may need changes to tool names, paths, or invocation syntax. Cross-agent compatibility has not been verified.
