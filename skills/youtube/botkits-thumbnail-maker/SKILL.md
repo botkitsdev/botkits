@@ -137,6 +137,8 @@ Render two variants.
 - Export both as 1280×720 PNG or JPG.
 - Record which generator produced each file.
 
+After each render, read the words on the image and compare them to the planned words from step 4 (or the words in the prompt spec). If the tool garbles, misspells, drops, or adds letters, do not ship that file. Re-render the same prompt with no on-image text. Keep the subject, pattern, and brand lock. Then add the planned words in code, for example with Pillow, ImageMagick, or HTML-to-PNG. Use a bold font and a high-contrast stroke or shadow so the words still read in grayscale. Place them per the prompt spec, and keep the bottom-right timestamp zone empty. Then run the pass/fail check in step 9 again. Record that the words were added in code.
+
 After the video is live, compare click-through rate for A and B in YouTube Studio. Do not invent a target. Keep the winner. If both sit below the channel's usual rate for this type of video, try a third pattern rather than tweaking colour only.
 
 ## 9. Pass / fail check
@@ -147,6 +149,7 @@ Shrink each variant to 320×180 (the size of a thumb on a phone) and also view i
 | --- | --- | --- |
 | Size and ratio | 1280×720, 16:9 | Any other size or ratio |
 | Word count | Exactly 2 or 3 words | 0, 1, or 4+ words |
+| Words match | Words on the image match the planned words exactly | Garbled, misspelled, missing, or extra letters |
 | Banned question | No "NO ___?" shape | That shape, or a close variant |
 | Focus | One clear subject | Two competing subjects, or a busy jumble |
 | Contrast | Subject and words read in grayscale at 320×180 | They disappear or merge |
@@ -163,8 +166,8 @@ Return, in this order:
 
 1. The promise line.
 2. The brand lock you used (or a note that it is still empty).
-3. Variant A: pattern, exact words, file path, generator.
-4. Variant B: pattern, exact words, file path, generator.
+3. Variant A: pattern, exact words, file path, generator, and whether the words were added in code.
+4. Variant B: pattern, exact words, file path, generator, and whether the words were added in code.
 5. The pass/fail table for both.
 6. The one you recommend to upload first, in one line.
 7. A reminder to read click-through rate in YouTube Studio after publish, and not to invent a target.
