@@ -44,7 +44,7 @@ You get a promise line, 10 titles ranked with scores, 3 thumbnail concepts with 
 - Other agents that support the Agent Skills format can load it. We have not run it there.
 - No direct install yet in ChatGPT dots or Meta Muse. Paste the instructions from [SKILL.md](SKILL.md) into a chat.
 
-The agent needs no tools. To make the image from a chosen concept, hand it to an image tool or a designer.
+The agent needs no tools. To make the image from a chosen concept, use [botkits-thumbnail-maker](../botkits-thumbnail-maker/).
 
 | Agent | Put this folder here |
 | --- | --- |
