@@ -2,7 +2,7 @@
 
 # botkits-agent-tooling-coach
 
-A bot that reviews an agent's tools, plans how it wakes on events, and checks a skill or model change before it goes live.
+A bot that reviews an agent's tools, plans how it wakes on events, checks a skill or model change, and audits agent-facing instruction text.
 
 Use this when you want one bot for those three jobs, instead of loading the skills one by one.
 
@@ -15,6 +15,7 @@ The pack names these skills, already in this repo:
 - [botkits-mcp-tool-surface-review](../../skills/engineering/botkits-mcp-tool-surface-review/)
 - [botkits-event-wake-plan](../../skills/bots/botkits-event-wake-plan/)
 - [botkits-skill-upgrade-check](../../skills/bots/botkits-skill-upgrade-check/)
+- [botkits-agent-text-audit](../../skills/engineering/botkits-agent-text-audit/)
 
 To install one skill: `npx skills add botkitsdev/botkits --skill <skill-name>`.
 
@@ -23,8 +24,9 @@ To install one skill: `npx skills add botkitsdev/botkits --skill <skill-name>`.
 - Reviews an MCP server's tool list against ten per-tool checks and six server checks, then rewrites the two worst tools. It never calls the tools.
 - Plans an agent that wakes on a webhook, stream, timer or poll: duplicates, event text as data, human taps for change and for send or spend, and four test events including a hostile one.
 - Pins a skill, runs 5 test tasks before and after a skill or model change, and returns a keep or hold verdict.
+- Audits agent-facing instruction text, turns machine-checkable rules into lints or tests, runs a blinded ablation, and returns a deletion list. It does not delete files until you approve.
 - Asks you to pick, on a card, which tool rewrite to apply, whether an event wake may go live after a dry run, or whether to keep or hold a skill change.
-- It does not write server code, turn on the trigger, accept an upgrade, or create a new bot. A passing review does not make a system safe.
+- It does not write server code, turn on the trigger, accept an upgrade, create a new bot, or delete instruction files without approval. A passing review does not make a system safe.
 
 ## Before / after (example)
 

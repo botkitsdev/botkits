@@ -9,13 +9,13 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/botkitsdev/botkits?labelColor=14181B&color=2340C4" alt="MIT license"></a>
   <a href="https://github.com/botkitsdev/botkits/stargazers"><img src="https://img.shields.io/github/stars/botkitsdev/botkits?style=flat&labelColor=14181B&color=F6F7F3" alt="GitHub stars"></a>
-  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-44-F6F7F3?labelColor=14181B" alt="44 skills"></a>
+  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-45-F6F7F3?labelColor=14181B" alt="45 skills"></a>
   <a href="https://botkits.dev"><img src="https://img.shields.io/badge/botkits.dev-2340C4?labelColor=14181B&color=2340C4" alt="botkits.dev"></a>
 </p>
 
 # Skills your bots can run today
 
-Open SKILL.md folders for Claude, ChatGPT, Codex, Cursor, Gemini, Copilot and Grok Bot. 44 skills, used daily by my own Grok Bots. MIT.
+Open SKILL.md folders for Claude, ChatGPT, Codex, Cursor, Gemini, Copilot and Grok Bot. 45 skills, used daily by my own Grok Bots. MIT.
 
 <p align="center">
   <a href="https://botkits.dev">Browse on botkits.dev</a>
@@ -33,7 +33,7 @@ Install guides and skill pages: [botkits.dev](https://botkits.dev)
   <img src="assets/demo.gif" alt="Terminal demo: npx skills add botkitsdev/botkits, then a bot loads botkits-no-ai-slop/SKILL.md when the task matches." width="800">
 </p>
 
-[Top 3](#top-3) · [Quick start](#quick-start) · [Use it in](#use-it-in) · [Start here](#start-here) · [All 44 skills](#all-skills) · [Bots](#bots) · [Renamed skills](#renamed-skills) · [How a skill is used](#how-a-skill-is-used) · [Tool requirements](#tool-requirements) · [Premium](#premium) · [Contribute](#contribute) · [Inspired by](#inspired-by) · [License](#license)
+[Top 3](#top-3) · [Quick start](#quick-start) · [Use it in](#use-it-in) · [Start here](#start-here) · [All 45 skills](#all-skills) · [Bots](#bots) · [Renamed skills](#renamed-skills) · [How a skill is used](#how-a-skill-is-used) · [Tool requirements](#tool-requirements) · [Premium](#premium) · [Contribute](#contribute) · [Inspired by](#inspired-by) · [License](#license)
 
 ## Top 3
 
@@ -67,7 +67,7 @@ npx skills add botkitsdev/botkits
 
 To install one skill, add `--skill` and its folder name, for example `npx skills add botkitsdev/botkits --skill botkits-no-ai-slop`. Run `npx skills add botkitsdev/botkits --list` to see them all.
 
-For all 44 skills, download the [ZIP](https://github.com/botkitsdev/botkits/archive/refs/heads/main.zip), or clone the repo:
+For all 45 skills, download the [ZIP](https://github.com/botkitsdev/botkits/archive/refs/heads/main.zip), or clone the repo:
 
 ```sh
 git clone https://github.com/botkitsdev/botkits.git
@@ -83,7 +83,7 @@ Free skills I use daily to run my 3 YouTube channels. My bots run on Grok Bot. T
 
 Made by Dani Acosta. Follow on X: [@DaniAcostaAI](https://x.com/DaniAcostaAI)
 
-44 skills and 2 bot packs, for writing, design, code, MCP servers, SEO, ads, YouTube research and planning, video, images, and bot routines. Give your bot a clear process for the job you need done.
+45 skills and 2 bot packs, for writing, design, code, MCP servers, SEO, ads, YouTube research and planning, video, images, and bot routines. Give your bot a clear process for the job you need done.
 
 Every skill is Dani's own version, inspired by several public references rather than copied from one. Each is a single readable `SKILL.md`. The rewritten skills end with what inspired them, what those references were missing, and what this version adds.
 
@@ -118,6 +118,7 @@ Some bot and engineering skills use Grok Bot tools. As written, they need Grok B
 | Improve a website's design | [botkits-redesign-existing-projects](skills/design/botkits-redesign-existing-projects/) |
 | Create a bot with one clear job | [botkits-design-a-grok-bot](skills/bots/botkits-design-a-grok-bot/) |
 | Set up a bot that reviews agent tools, event wakes and skill upgrades | [botkits-agent-tooling-coach](bots/botkits-agent-tooling-coach/) |
+| Audit agent-facing instruction text | [botkits-agent-text-audit](skills/engineering/botkits-agent-text-audit/) |
 | Find noisy or wasteful routines | [botkits-routine-healthcheck](skills/bots/botkits-routine-healthcheck/) |
 | Write a post for X or LinkedIn | [botkits-social-copywriting](skills/writing/botkits-social-copywriting/) |
 | Write a storytelling hook | [botkits-storytelling-hooks](skills/writing/botkits-storytelling-hooks/) |
@@ -198,6 +199,7 @@ updates. Show the evidence. Propose changes before applying them.
 | [botkits-show-me](skills/engineering/botkits-show-me/) | Explain code changes with visual PR descriptions. |
 | [botkits-system-design-explorer](skills/engineering/botkits-system-design-explorer/) | Explain a system design on one keyboard-driven HTML page: decisions, an animated diagram, an event demo, a layer stack, walkthroughs, and a sheet for every box. |
 | [botkits-mcp-tool-surface-review](skills/engineering/botkits-mcp-tool-surface-review/) | Review an MCP server's tool list against a fixed check list and rewrite the two worst tools. |
+| [botkits-agent-text-audit](skills/engineering/botkits-agent-text-audit/) | Audit agent-facing instruction text, turn machine-checkable rules into lints or tests, and run a blinded ablation before any text is kept. |
 
 ### SEO
 
@@ -261,7 +263,7 @@ A bot is a pack: a persona, the skills it uses, optional routines, and a short g
 
 | Bot | What it does |
 | --- | --- |
-| [botkits-agent-tooling-coach](bots/botkits-agent-tooling-coach/) | Review an agent's tools, plan how it wakes on events, and check a skill or model change before it goes live. It does not turn anything on. |
+| [botkits-agent-tooling-coach](bots/botkits-agent-tooling-coach/) | Review an agent's tools, plan how it wakes on events, check a skill or model change, and audit agent-facing instruction text. It does not turn anything on or delete files without approval. |
 | [botkits-youtube-growth-coach](bots/botkits-youtube-growth-coach/) | Study a niche, plan an honest pace to the Partner Program thresholds, pick a title and thumbnail pair, and make the thumbnail image. It does not upload or promise a date. |
 
 ## Renamed skills
@@ -365,6 +367,7 @@ Each skill here is written from scratch in our own words, drawing on several ref
 - **botkits-diagram-design:** inspired by [Cathryn Lavery's diagram-design](https://github.com/cathrynlavery/diagram-design), the C4 model's notation guide, and Edward Tufte's idea of chartjunk.
 - **botkits-motion-picker:** inspired by [N01ennn's post](https://x.com/N01ennn/status/2121695892738629808) naming 20 animation libraries, and by the LICENSE file in each of those repos.
 - **botkits-engineering-playbook:** inspired by [Lingxi Li's Engineer Bot](https://x.ai/bot/marketplace/bots/engineer-bot), Google's engineering practices on small changes, and Lauren Tan's pstack.
+- **botkits-agent-text-audit:** based on a prompt by [@poteto](https://x.com/poteto/status/2128595523787431957) (Lauren Tan, 3 Dec 2026). The post gives the four-step method (inventory, convert checks, blinded ablation, drop what fails a pre-registered rule). This skill adds a user-approval gate before deletions, a pointer to `botkits-skill-upgrade-check`, and a pack slot in `botkits-agent-tooling-coach`.
 - **botkits-show-me:** inspired by [HumanLayer's show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me) (whose launch article credits Dillon Mulroy and Matt Pocock), Google's guide to change descriptions, and GitHub's diagram docs.
 - **botkits-design-a-grok-bot, botkits-routine-healthcheck, botkits-transcript-healthcheck, botkits-make-bot-ui:** inspired by [Lauren Tan (@poteto)](https://github.com/poteto)'s [dr eggbot](https://x.ai/bot/marketplace/bots/dr-eggbot-v2) and [pstack](https://github.com/cursor/plugins/tree/main/pstack), Anthropic's *Building effective agents*, the Google SRE book, Hamel Husain's field guide, Tailscale's Serve docs, and GitHub's webhook docs.
 - **botkits-design-a-grok-bot** also draws on [Harness²](https://github.com/google-research/harness2) (google-research/harness2).
