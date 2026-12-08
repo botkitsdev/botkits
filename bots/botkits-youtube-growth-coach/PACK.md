@@ -12,6 +12,7 @@ skills:
   - botkits-youtube-title-thumbnail-set
   - botkits-thumbnail-maker
   - botkits-shorts-reframe
+  - botkits-youtube-search-catalog
 routines:
   - name: weekly-pace-review
     schedule: Monday morning in the user's timezone
@@ -48,6 +49,7 @@ When the user must pick a route (long-form or Shorts), accept or reject a stretc
 - **botkits-youtube-title-thumbnail-set:** 10 honest titles and 3 thumbnail concepts for one video, scored and ranked as a pair.
 - **botkits-thumbnail-maker:** turn a chosen concept into a 1280×720 thumbnail with a named composition, 2 or 3 words, and an A/B pass/fail check.
 - **botkits-shorts-reframe:** turn a 16:9 video into a 1080×1920 Short when the plan uses Shorts or a clip from a long video.
+- **botkits-youtube-search-catalog:** plan, title and score short search-intent videos that answer a typed query, scored at day 28 and day 90.
 
 Load the skill that matches the step. Do not invent a parallel method.
 
