@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Photo relight</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1080px; height: 1920px; }
+  canvas { display: block; }
+  #panel { position: absolute; left: 60px; top: 150px; width: 470px; padding: 22px 26px;
+    background: rgba(14,16,22,.72); border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
+    font: 500 26px/1.2 "Helvetica Neue", Arial, sans-serif; color: #e9ecf2; backdrop-filter: blur(6px); }
+  #panel h3 { margin: 0 0 14px; font-size: 24px; letter-spacing: .12em; color: #9aa3b5; font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 14px; height: 52px; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+  .name { flex: 1; }
+  .sw { width: 62px; height: 34px; border-radius: 17px; background: #3a3f4b; position: relative; transition: none; }
+  .sw::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #cfd5e0; }
+  .sw.on { background: #3d8bfd; } .sw.on::after { left: 32px; background: #fff; }
+  .bar { width: 120px; height: 8px; border-radius: 4px; background: #2b2f39; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #e9ecf2; }
+  #cursor { position: absolute; width: 34px; height: 34px; pointer-events: none; z-index: 9; left: 0; top: 0;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+  #cap { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; color: #fff;
+    font: 800 54px/1.15 "Helvetica Neue", Arial, sans-serif; text-shadow: 0 3px 14px rgba(0,0,0,.9); padding: 0 80px; }
+  #cap small { display: block; font-size: 32px; font-weight: 500; opacity: .85; margin-top: 10px; }
+  #cctv { position: absolute; left: 40px; top: 60px; font: 600 34px/1.3 "Courier New", monospace; color: #e8f0e0;
+    text-shadow: 0 0 4px #000; display: none; }
+  #rec { color: #ff3b30; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="panel"><h3>LIGHTS</h3><div id="rows"></div></div>
+  <div id="cap"></div>
+  <div id="cctv"><span id="rec">● REC</span> CAM 03<br><span id="ts"></span></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#000" stroke-width="1.3"/></svg>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const W = 1080, H = 1920;
+const ASSETS = new URLSearchParams(location.search).get('assets') || 'assets';
+const meta = await (await fetch(ASSETS + '/meta.json')).json();
+const TL = await (await fetch(ASSETS + '/timeline.json')).json();
+const NL = meta.lights.length;
+const NAMES = meta.lights.map(l => l.name);
+const LABEL = Object.fromEntries(meta.lights.map(l => [l.name, l.label || l.name]));
+const KINDS = { bulb: 0, sodium: 1, tube: 2, led: 3 };   // bulb reddens as it dims, sodium warms up, tube flickers on
+const KIND = Object.fromEntries(meta.lights.map(l => [l.name, KINDS[l.kind] ?? 3]));
+const LCOL = Object.fromEntries(meta.lights.map(l => [l.name, l.color || [1, 1, 1]]));
+const DOTC = Object.fromEntries(meta.lights.map(l => [l.name, `rgb(${LCOL[l.name].map(c => Math.round(c * 255)).join(',')})`]));
+const MAXD = meta.max_depth_m || 40;
+
+// --- camera model (35 mm equivalent, portrait 1080x1920)
+const F = (Math.hypot(W, H) / 2) / Math.tan(Math.atan(21.63 / 35));
+const CAM_H = 1.5;
+
+const loader = new THREE.TextureLoader();
+const load = (f) => new Promise(r => loader.load(ASSETS + '/' + f, t => {
+  t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; r(t);
+}));
+const tex = { P: await load('P.png'), A: await load('albedo.png'), D: await load('depth.png'), N: await load('normal.png') };
+for (const n of [...NAMES, 'spill']) tex['L_' + n] = await load('L_' + n + '.png');
+
+// depth at the light positions (read the depth image on the CPU)
+const dimg = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = ASSETS + '/depth.png'; });
+const dc = document.createElement('canvas'); dc.width = W; dc.height = H;
+const dctx = dc.getContext('2d', { willReadFrequently: true }); dctx.drawImage(dimg, 0, 0);
+const depthAt = (u, v) => (1 - dctx.getImageData(Math.round(u * W), Math.round((1 - v) * H), 1, 1).data[0] / 255) * MAXD;
+const toView = (u, v, z) => [(u * W - W / 2) / F * z, (v * H - H / 2) / F * z, -z];
+const LPOS = meta.lights.map(l => { const [u, vt] = l.pos; return toView(u, 1 - vt, Math.max(depthAt(u, 1 - vt) * 0.9, 1.2)); });
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+document.getElementById('wrap').prepend(renderer.domElement);
+
+const NORB = 3;
+const uni = {
+  uP: { value: tex.P }, uAlb: { value: tex.A }, uDep: { value: tex.D }, uNrm: { value: tex.N },
+  uL: { value: NAMES.map(n => tex['L_' + n]) }, uSpill: { value: tex.L_spill },
+  uScale: { value: meta.lights.map(l => l.scale) }, uSpillScale: { value: meta.spill_scale },
+  uK: { value: NAMES.map(() => new THREE.Vector3(1, 1, 1)) }, uKavg: { value: 1 },
+  uLPos: { value: LPOS.map(p => new THREE.Vector3(...p)) }, uLCol: { value: NAMES.map(n => new THREE.Vector3(...LCOL[n])) },
+  uOrbPos: { value: Array.from({ length: NORB }, () => new THREE.Vector3(0, 0, -5)) },
+  uOrbCol: { value: Array.from({ length: NORB }, () => new THREE.Vector3(0, 0, 0)) },
+  uTime: { value: 0 }, uRain: { value: 1 }, uFog: { value: 1 }, uCCTV: { value: 0 }, uSeed: { value: 0 },
+  uF: { value: F }, uMaxD: { value: MAXD }, uRes: { value: new THREE.Vector2(W, H) }, uCamH: { value: CAM_H },
+};
+
+const frag = /* glsl */`
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uP, uAlb, uDep, uNrm, uSpill;
+uniform sampler2D uL[${NL}];
+uniform float uScale[${NL}]; uniform float uSpillScale;
+uniform vec3 uK[${NL}]; uniform float uKavg;
+uniform vec3 uLPos[${NL}]; uniform vec3 uLCol[${NL}];
+uniform vec3 uOrbPos[${NORB}]; uniform vec3 uOrbCol[${NORB}];
+uniform float uTime, uRain, uFog, uCCTV, uSeed, uF, uCamH, uMaxD;
+uniform vec2 uRes;
+
+vec3 dec(vec3 c){ return pow(c, vec3(2.2)); }
+float h21(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+float depthAt(vec2 uv){ return max((1.0 - texture2D(uDep, uv).r) * uMaxD * 0.9, 0.6); }
+vec3 viewPos(vec2 uv){ float z = depthAt(uv); vec2 px = uv*uRes - uRes*0.5; return vec3(px/uF*z, -z); }
+vec2 proj(vec3 p){ return (p.xy/(-p.z)*uF + uRes*0.5)/uRes; }
+
+float roadMask(vec2 uv){ vec3 n = texture2D(uNrm, uv).rgb*2.0-1.0; return smoothstep(0.55, 0.85, n.g) * step(uv.y, 0.47); }
+
+// ripples in puddles: displacement of the sampling uv
+vec2 ripple(vec2 uv){
+  float rm = roadMask(uv);
+  if (rm < 0.01) return vec2(0.0);
+  vec2 g = vec2(0.0);
+  vec2 q = uv*vec2(uRes.x/uRes.y, 1.0)*vec2(9.0, 30.0) ;
+  for (int i=0;i<2;i++){
+    vec2 cell = floor(q + float(i)*0.5); vec2 f = fract(q + float(i)*0.5) - 0.5;
+    float r = h21(cell + float(i)*7.0);
+    float t = fract(uTime*0.9 + r);
+    vec2 c = vec2(h21(cell+3.1), h21(cell+5.7)) - 0.5;
+    vec2 d = (f - c*0.6) * vec2(1.0, 0.35);
+    float dist = length(d);
+    float wave = sin(dist*60.0 - t*18.0) * exp(-dist*9.0) * (1.0 - t);
+    g += normalize(d + 1e-4) * wave;
+  }
+  return g * 0.0025 * rm * uRain;
+}
+
+float ggx(vec3 n, vec3 v, vec3 l, float a){
+  vec3 h = normalize(v+l); float nh = max(dot(n,h),0.0); float a2=a*a;
+  float d = a2/(3.14159*pow(nh*nh*(a2-1.0)+1.0,2.0));
+  float k = a*0.5; float nv=max(dot(n,v),1e-3), nl=max(dot(n,l),1e-3);
+  float g = nv/(nv*(1.0-k)+k) * nl/(nl*(1.0-k)+k);
+  float f = 0.04 + 0.96*pow(1.0-max(dot(h,v),0.0),5.0);
+  return d*g*f/(4.0*nv*nl);
+}
+
+// contact shadow: march 18 steps through the depth map towards the light
+float shadow(vec3 p, vec3 lp){
+  float s = 1.0;
+  for (int i=1;i<=18;i++){
+    float t = float(i)/19.0;
+    vec3 q = mix(p, lp, t);
+    vec2 uv = proj(q);
+    if (uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0) break;
+    float sd = depthAt(uv);
+    float diff = -q.z - sd;
+    if (diff > 0.25 && diff < 3.0) { s -= 0.22; }
+  }
+  return clamp(s, 0.0, 1.0);
+}
+
+float hg(float c, float g){ return (1.0-g*g)/(4.0*3.14159*pow(1.0+g*g-2.0*g*c,1.5)); }
+
+void main(){
+  vec2 uv = vUv;
+  // CCTV: barrel distortion + 360x640 sampling grid
+  if (uCCTV > 0.5){
+    vec2 c = uv-0.5; float r2 = dot(c*vec2(0.5625,1.0), c*vec2(0.5625,1.0));
+    uv = 0.5 + c*(1.0 + 0.28*r2 + 0.12*r2*r2) * 0.93;
+    uv = (floor(uv*vec2(360.0,640.0))+0.5)/vec2(360.0,640.0);
+  }
+  vec2 suv = uv + ripple(uv);
+
+  // --- relight: D = P + sum (k*tint - 1) * L   (linear); all k = 1 gives back P exactly
+  vec3 P = dec(texture2D(uP, suv).rgb);
+  vec3 D = P;
+${[...Array(NL).keys()].map(i=>`  D += (uK[${i}] - 1.0) * dec(texture2D(uL[${i}], suv).rgb) * uScale[${i}];`).join('\n')}
+  D += (uKavg - 1.0) * dec(texture2D(uSpill, suv).rgb) * uSpillScale;
+  D = max(D, 0.0);
+
+  // --- light orbs: re-light the scene from depth + normals
+  vec3 pos = viewPos(uv);
+  vec3 n = normalize(texture2D(uNrm, uv).rgb*2.0-1.0);
+  vec3 alb = dec(texture2D(uAlb, uv).rgb);
+  vec3 v = normalize(-pos);
+  float rm = roadMask(uv);
+  float rough = mix(0.45, 0.09, rm);
+  bool sky = texture2D(uDep, uv).r < 0.02;
+  vec3 orbLight = vec3(0.0);
+  for (int i=0;i<${NORB};i++){
+    vec3 col = uOrbCol[i]; if (dot(col,col) < 1e-5) continue;
+    vec3 lp = uOrbPos[i];
+    vec3 Lv = lp - pos; float d2 = max(dot(Lv,Lv), 0.05); vec3 l = Lv*inversesqrt(d2);
+    if (sky) continue;
+    float nl = max(dot(n,l),0.0);
+    float sh = shadow(pos, lp);
+    vec3 diff = alb * nl / 3.14159;
+    vec3 spec = vec3(ggx(n, v, l, rough)) * nl * mix(0.25, 1.4, rm);
+    orbLight += (diff * 6.0 + spec) * col * sh / d2;
+    // vertically stretched road reflection of the orb
+    vec3 mir = vec3(lp.x, -2.0*uCamH - lp.y, lp.z);
+    vec2 mu = proj(mir);
+    float dx = (uv.x - mu.x)*uRes.x, dy = (uv.y - mu.y)*uRes.y;
+    float z = -lp.z;
+    float streak = exp(-dx*dx/(2.0*pow(26.0/z+3.0,2.0))) * exp(-abs(dy)/(380.0/z+40.0)) * step(uv.y, proj(lp).y);
+    orbLight += col * streak * rm * 0.06 / (1.0 + 0.05*z);
+  }
+  D += orbLight;
+
+  // --- fog: denser with distance, each light leaves a soft glow
+  float zf = sky ? 40.0 : -pos.z;
+  float fogA = (1.0 - exp(-zf*0.035)) * uFog;
+  vec3 fogL = vec3(0.004, 0.005, 0.008);
+  vec3 ray = normalize(vec3((vUv*uRes - uRes*0.5)/uF, -1.0));
+  for (int i=0;i<${NL};i++){
+    vec3 lp = uLPos[i];
+    vec3 dir = normalize(lp); float c = dot(ray, dir);
+    float k = dot(uK[i], vec3(0.333));
+    fogL += uLCol[i] * k * (pow(max(c,0.0), 2400.0)*0.35 + pow(max(c,0.0), 400.0)*0.04) / (1.0 + 0.02*length(lp));
+  }
+  for (int i=0;i<${NORB};i++){
+    vec3 lp = uOrbPos[i]; vec3 dir = normalize(lp); float c = dot(ray, dir);
+    float occl = step(-lp.z, depthAt(proj(lp)) + 0.3);
+    fogL += uOrbCol[i] * (pow(max(c,0.0), 3500.0)*0.45 + pow(max(c,0.0), 500.0)*0.05) / (1.0 + 0.05*length(lp)) * mix(0.25, 1.0, occl);
+    // the orb itself
+    vec2 ou = proj(lp); float pr = length((vUv-ou)*uRes) ; float rad = 0.05/(-lp.z)*uF;
+    D += uOrbCol[i] * 0.6 * smoothstep(rad, rad*0.4, pr) * occl;
+  }
+  D = D*(1.0 - fogA*0.35) + fogL * fogA * 1.6;
+
+  // --- rain: 8 layers of streaks stacked in depth, lit by the lights (Henyey-Greenstein, backlit glows)
+  if (uRain > 0.0){
+    vec2 px = vUv*uRes;
+    float sceneZ = sky ? 99.0 : -pos.z;
+    for (int j=0;j<8;j++){
+      float z = 1.6 * pow(1.38, float(j));            // 1.6 .. 15 m
+      if (z > sceneZ) break;
+      float scale = uF / z;                              // px per metre at this layer
+      float cellW = 0.10 * scale + 3.0;                  // drops ~10 cm apart sideways
+      float lenPx = mix(0.11, 0.19, h21(vec2(float(j),1.0))) * scale; // 11-19 cm streak at 1/50 s
+      float defocus = abs(z - 6.0) / 6.0;                // focus at 6 m
+      float thick = 0.8 + 2.2*defocus;
+      float speed = 9.0 * scale;                         // 9 m/s fall
+      float colx = floor(px.x / cellW);
+      float rnd = h21(vec2(colx, float(j)*13.1));
+      float x0 = (colx + 0.2 + 0.6*rnd) * cellW + (px.y)*0.06;  // slight wind slant
+      float period = lenPx * (2.5 + 5.0*h21(vec2(colx, float(j)+2.0)));
+      float yy = mod(px.y + uTime*speed + rnd*period, period);
+      float a = smoothstep(lenPx, lenPx*0.6, yy) * smoothstep(0.0, lenPx*0.2, yy);
+      a *= exp(-pow(px.x - (x0 - px.y*0.06 + px.y*0.06), 2.0) / (2.0*thick*thick)) / (0.6 + 0.6*thick);
+      if (a < 1e-3) continue;
+      vec3 dropP = vec3((px - uRes*0.5)/uF*z, -z);
+      vec3 vd = normalize(dropP);
+      vec3 lit = vec3(0.004);
+      for (int i=0;i<${NL};i++){
+        vec3 Lv = uLPos[i] - dropP; float d2 = max(dot(Lv,Lv), 0.3);
+        float c = dot(vd, normalize(Lv));
+        lit += uLCol[i] * dot(uK[i], vec3(0.333)) * hg(c, 0.75) * 6.0 / d2;
+      }
+      for (int i=0;i<${NORB};i++){
+        vec3 Lv = uOrbPos[i] - dropP; float d2 = max(dot(Lv,Lv), 0.2);
+        float c = dot(vd, normalize(Lv));
+        lit += uOrbCol[i] * hg(c, 0.6) * 0.5 / d2;
+      }
+      D += lit * a * uRain * (1.0 - 0.5*defocus) * 1.1;
+    }
+  }
+
+  // --- camera
+  vec3 C = D;
+  if (uCCTV < 0.5){
+    // thresholded bloom approximation around lamp glows is already in fog; shot + read noise in linear
+    float lumv = dot(C, vec3(0.2126,0.7152,0.0722));
+    float nz = h21(vUv*uRes + uSeed*17.0) - 0.5;
+    float nc = h21(vUv*uRes*1.3 + uSeed*31.0) - 0.5;
+    C += (sqrt(max(lumv,0.0))*0.018*nz + 0.0015*nc);
+    vec2 cc = vUv-0.5; C *= 1.0 - 0.55*dot(cc*vec2(0.75,1.0), cc*vec2(0.75,1.0))*2.2;
+    C = pow(max(C,0.0), vec3(1.0/2.2));
+  } else {
+    float l = dot(C, vec3(0.2126,0.7152,0.0722));
+    C = mix(vec3(l), C, 0.25) * vec3(0.95,1.05,0.92) * 1.6;
+    float nz = h21(floor(uv*vec2(360.0,640.0)) + uSeed*17.0) - 0.5;
+    C += 0.012*nz;
+    C = pow(max(C,0.0), vec3(1.0/2.2));
+    C *= 0.82 + 0.18*sin(vUv.y*640.0*3.14159);
+    vec2 cc = vUv-0.5; C *= 1.0 - 1.1*dot(cc,cc);
+    if (uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0) C = vec3(0.0);
+  }
+  gl_FragColor = vec4(C, 1.0);
+}`;
+
+const mat = new THREE.ShaderMaterial({ uniforms: uni, fragmentShader: frag,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }' });
+const scene = new THREE.Scene();
+scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+const cam = new THREE.Camera();
+
+// ---------------- UI ----------------
+const rowsEl = document.getElementById('rows');
+const ui = {};
+for (const n of NAMES) {
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<span class="dot" style="color:${DOTC[n]};background:${DOTC[n]}"></span><span class="name">${LABEL[n]}</span><span class="bar"><i></i></span><span class="sw on"></span>`;
+  rowsEl.appendChild(r); ui[n] = { row: r, sw: r.querySelector('.sw'), bar: r.querySelector('.bar i') };
+}
+const extra = [['orbs', 'Light orbs'], ['rain', 'Rain'], ['cctv', 'Security cam']];
+for (const [id, lab] of extra) {
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<span class="dot" style="color:#8ab4ff;background:#8ab4ff"></span><span class="name">${lab}</span><span class="sw"></span>`;
+  rowsEl.appendChild(r); ui[id] = { row: r, sw: r.querySelector('.sw') };
+}
+const cursorEl = document.getElementById('cursor');
+const swCenter = id => { const b = ui[id].sw.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; };
+
+// ---------------- timeline ----------------
+// switch events: [time, id, on]
+const EV = TL.events;            // [time_s, light name | "orbs" | "cctv", 0 off / 1 on]
+const DUR = TL.duration || 30.0;
+function stateAt(id, t) { let on = ['orbs', 'cctv'].includes(id) ? 0 : 1, t0 = -99; for (const [te, i, o] of EV) if (i === id && te <= t) { on = o; t0 = te; } return [on, t - t0]; }
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+function lightK(n, t) {
+  const [on, dt] = stateAt(n, t);
+  const kind = KIND[n];
+  let k, tint = [1, 1, 1];
+  if (!on) {
+    const f = kind === 3 || kind === 2 ? ease(dt / 0.08) : ease(dt / (kind === 1 ? 0.6 : 0.35));
+    k = 1 - f;
+    if (kind === 0) { const r = Math.pow(k, 0.6); tint = [1, 0.35 + 0.65 * r, 0.15 + 0.85 * r]; }   // bulbs redden as they dim
+  } else {
+    if (dt > 50) return [[1, 1, 1], 1];
+    if (kind === 0) { k = ease(dt / 0.5); const r = Math.pow(k, 0.6); tint = [1, 0.35 + 0.65 * r, 0.15 + 0.85 * r]; }
+    else if (kind === 1) { const f = ease(dt / 3.0); k = 0.15 + 0.85 * f; tint = [1, 0.25 + 0.75 * f, 0.15 + 0.85 * f]; } // sodium: red -> orange over ~3 s
+    else if (kind === 2) { const fl = [0, .05, 1, .02, 0, .9, .1, 1]; const i = Math.floor(dt / 0.07); k = i < fl.length ? fl[i] : 1; } // flicker
+    else k = ease(dt / 0.06);
+  }
+  return [tint.map(c => c * k), k];
+}
+
+function orbState(t) {
+  const [on, dt] = stateAt('orbs', t);
+  const fade = on ? ease(dt / 0.8) : 1 - ease(dt / 0.8);
+  const ot = t - (EV.find(e => e[1] === 'orbs' && e[2]) || [10])[0];
+  const cols = [[1.0, 0.55, 0.25], [0.35, 0.6, 1.0], [1.0, 0.3, 0.55]];
+  const out = [];
+  for (let i = 0; i < NORB; i++) {
+    const ph = i * 2.1;
+    const z = 3.2 + 5.5 * (0.5 + 0.5 * Math.sin(ot * 0.45 + ph)) + i * 1.2;
+    const x = 0.85 * Math.sin(ot * 0.9 + ph * 1.7);
+    const y = -0.6 + 0.5 * Math.sin(ot * 1.3 + ph);
+    const p = Math.max(0, Math.min(1, (ot - i * 0.9) / 0.8));
+    out.push([[x, y, -z], cols[i].map(c => c * 3.2 * fade * ease(p))]);
+  }
+  return out;
+}
+
+const CAP = TL.captions || [];  // [start_s, end_s, line, small line]
+
+function swPos(id) { return swCenter(id); }
+function cursorAt(t) {
+  // move towards the next switch event, click on it
+  const pts = EV.map(([te, id]) => [te, ...swPos(id)]);
+  let prev = [0, 900, 900], next = null;
+  for (const p of pts) { if (p[0] <= t) prev = p; else { next = p; break; } }
+  if (!next) return [prev[1], prev[2]];
+  const a = ease((t - prev[0]) / Math.max(0.4, Math.min(0.9, next[0] - prev[0])));
+  const s = Math.max(0, 1 - ((next[0] - t) / (next[0] - prev[0])));
+  const f = ease(Math.min(1, s * 1.6));
+  return [prev[1] + (next[1] - prev[1]) * f, prev[2] + (next[2] - prev[2]) * f];
+}
+
+window.renderAt = (t) => {
+  let kSum = 0;
+  NAMES.forEach((n, i) => {
+    const [kv, k] = lightK(n, t); uni.uK.value[i].set(...kv); kSum += k;
+    ui[n].sw.classList.toggle('on', !!stateAt(n, t)[0]); ui[n].bar.style.width = (k * 100).toFixed(0) + '%';
+  });
+  uni.uKavg.value = kSum / NAMES.length;
+  for (const id of ['orbs', 'cctv']) ui[id].sw.classList.toggle('on', !!stateAt(id, t)[0]);
+  ui.rain.sw.classList.add('on');
+  orbState(t).forEach(([p, c], i) => { uni.uOrbPos.value[i].set(...p); uni.uOrbCol.value[i].set(...c); });
+  uni.uTime.value = t; uni.uSeed.value = Math.floor(t * 30) % 997;
+  uni.uRain.value = 0.6 + 0.4 * ease(t / 10);
+  const cctv = stateAt('cctv', t)[0];
+  uni.uCCTV.value = cctv;
+  document.getElementById('cctv').style.display = cctv ? 'block' : 'none';
+  document.getElementById('panel').style.opacity = cctv ? 0 : 1;
+  const sec = 41 * 60 + 7 + Math.floor(t);
+  document.getElementById('ts').textContent = `${TL.cctv_date || '2026-01-01'} 23:${String(Math.floor(sec / 60) % 60).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  const c = CAP.find(([a, b]) => t >= a && t < b);
+  document.getElementById('cap').innerHTML = c ? `${c[2]}<small>${c[3] || ''}</small>` : '';
+  const [cx, cy] = cursorAt(t);
+  cursorEl.style.transform = `translate(${cx - 6}px, ${cy - 4}px)`;
+  cursorEl.style.display = cctv ? 'none' : 'block';
+  renderer.render(scene, cam);
+  return true;
+};
+window.DUR = DUR;
+window.ready = true;
+if (!navigator.webdriver) { const t0 = performance.now(); const loop = () => { renderAt(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>

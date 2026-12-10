@@ -1,0 +1,18 @@
+{
+  "duration": 30,
+  "fps": 30,
+  "cctv_date": "2026-01-01",
+  "events": [
+    [2.4, "lantern", 0], [3.6, "vending", 0], [4.8, "window", 0], [6.0, "neon", 0], [7.2, "sodium", 0], [8.4, "led", 0],
+    [10.0, "orbs", 1], [17.6, "orbs", 0],
+    [18.2, "sodium", 1], [19.6, "lantern", 1], [20.6, "neon", 1], [21.6, "window", 1], [22.4, "vending", 1], [23.2, "led", 1],
+    [25.0, "cctv", 1]
+  ],
+  "captions": [
+    [0, 2.3, "This street is 1 AI photo", "nothing else"],
+    [2.3, 9.6, "Every light is its own layer", "one edit per light"],
+    [9.6, 17.8, "Relit live from depth + normals", "three.js shader"],
+    [17.8, 24.8, "Each lamp turns on its own way", "sodium warms up, neon flickers"],
+    [24.8, 30, "Same photo, security cam", "rain, fog and noise are live"]
+  ]
+}
