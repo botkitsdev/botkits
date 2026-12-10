@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the image model's layers line up: bg.jpg + every <name>.png must rebuild hero.jpg.
+"""Check that Flow's layers line up: bg.jpg + every <name>.png must rebuild hero.jpg.
 
     python3 check_layers.py <dir> [--hero hero.jpg] [--sheet sheet.jpg]
 
@@ -22,7 +22,7 @@ W, H = bg.size
 depth = np.asarray(Image.open(d / "depth.jpg").convert("L").resize((W, H)), np.float32) / 255
 comp = np.asarray(bg, np.float32)
 tiles = [bg, Image.open(d / "depth.jpg").convert("RGB")]
-for p in sorted(d.glob("*.png")):
+for p in sorted(q for q in d.glob("*.png") if ".orig" not in q.name):
     im = Image.open(p).convert("RGBA")
     if im.size != (W, H):
         print(f"{p.name}: size {im.size} != bg {W, H}, resized")

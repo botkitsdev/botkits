@@ -44,8 +44,11 @@ Asking for all layers in one edit ("split into layers") gave back only the clean
 Save them in one folder as `hero.jpg`, `depth.jpg`, `bg.jpg` and `<object>.png`, then check:
 
 ```sh
+python3 scripts/align_layers.py <layers_dir>
 python3 scripts/check_layers.py <layers_dir>
 ```
+
+Image models sometimes return an "isolated" object centred and enlarged instead of in place. `align_layers.py` finds the object in the photo (a scale and shift search) and puts it back. A match score under 0.8 means the model redrew the object: redo that edit.
 
 The clean plate plus every layer must rebuild the photo. A mean difference under 10/255 is fine (our first run: 6.8). Over that, one layer moved: redo that edit. Open `sheet.jpg` to see each layer on magenta.
 

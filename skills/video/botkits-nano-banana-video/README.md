@@ -16,7 +16,7 @@ No CLI? Copy this folder into the skills folder your agent uses, and keep `SKILL
 
 ## What it does
 
-- Plans the images: one photo, a depth map, a clean plate and one transparent layer per object, all from the same image conversation, and checks they rebuild the photo ([scripts/check_layers.py](scripts/check_layers.py)).
+- Plans the images: one photo, a depth map, a clean plate and one transparent layer per object, all from the same image conversation, puts back any layer the model moved ([scripts/align_layers.py](scripts/align_layers.py)), and checks they rebuild the photo ([scripts/check_layers.py](scripts/check_layers.py)).
 - Renders the Short from one `scene.json` ([scripts/nb3_scene.py](scripts/nb3_scene.py)): per-pixel depth parallax, depth of field, eased camera keys, 17 object moves, bits that fly out of an object, an optional bar chart, big words and captions.
 - Voices the lines with a local stock Kokoro voice, ducks music under it and mixes to -14 LUFS ([scripts/build.sh](scripts/build.sh)).
 - Limit: objects move as flat cards. They never turn to show a side the photo does not have.

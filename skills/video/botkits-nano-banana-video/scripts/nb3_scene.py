@@ -424,7 +424,7 @@ def main():
     a = ap.parse_args()
     spec = json.loads(Path(a.scene).read_text())
     if spec.get("end", {}).get("image"):
-        spec["end"]["image"] = str((Path(a.scene).parent / spec["end"]["image"]).expanduser())
+        spec["end"]["image"] = str(Path(a.scene).parent / Path(spec["end"]["image"]).expanduser())
     W, H = spec.get("size", [1080, 1920])
     fps = spec.get("fps", 30)
     times = json.loads(Path(a.times).read_text())["lines"] if a.times else []
