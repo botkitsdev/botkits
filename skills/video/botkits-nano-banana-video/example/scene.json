@@ -1,0 +1,275 @@
+{
+ "id": "example-croissant-popcorn",
+ "duration": 10.5,
+ "voice": {
+  "voice": "af_heart",
+  "speed": 1.05
+ },
+ "lines": [
+  {
+   "text": "Same calories. Croissant or popcorn?",
+   "slot": [
+    0.2,
+    2.4
+   ]
+  },
+  {
+   "text": "Pick one.",
+   "slot": [
+    2.6,
+    3.8
+   ]
+  },
+  {
+   "text": "The croissant: 47. Barely filling.",
+   "slot": [
+    4.3,
+    6.9
+   ]
+  },
+  {
+   "text": "Popcorn: 154. Three times more.",
+   "slot": [
+    7.4,
+    10.2
+   ]
+  }
+ ],
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "layers": [
+  "croissant",
+  "popcorn"
+ ],
+ "pivot": 0.75,
+ "parallax_px": 70,
+ "dof": 4.0,
+ "camera": [
+  {
+   "t": 0.0,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "par": -1.0,
+   "focus": 0.78
+  },
+  {
+   "t": 2.5,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.12,
+   "par": 0.4,
+   "focus": 0.78
+  },
+  {
+   "t": 4.0,
+   "cx": 0.28,
+   "cy": 0.46,
+   "zoom": 1.6,
+   "par": 0.6,
+   "focus": 0.75
+  },
+  {
+   "t": 6.5,
+   "cx": 0.27,
+   "cy": 0.46,
+   "zoom": 1.8,
+   "par": -0.4,
+   "focus": 0.75
+  },
+  {
+   "t": 7.1,
+   "cx": 0.7,
+   "cy": 0.54,
+   "zoom": 1.6,
+   "par": -0.6,
+   "focus": 0.82
+  },
+  {
+   "t": 10.0,
+   "cx": 0.7,
+   "cy": 0.53,
+   "zoom": 1.85,
+   "par": 0.6,
+   "focus": 0.82
+  },
+  {
+   "t": 10.5,
+   "cx": 0.5,
+   "cy": 0.5,
+   "zoom": 1.0,
+   "par": 0.0,
+   "focus": 0.78
+  }
+ ],
+ "moves": [
+  {
+   "layer": "croissant",
+   "move": "slide_in",
+   "t": 0.0,
+   "dur": 0.7,
+   "amount": [
+    -500,
+    0
+   ]
+  },
+  {
+   "layer": "popcorn",
+   "move": "pop_in",
+   "t": 0.4,
+   "dur": 0.6
+  },
+  {
+   "layer": "croissant",
+   "move": "pulse",
+   "t": 2.6,
+   "dur": 0.5
+  },
+  {
+   "layer": "popcorn",
+   "move": "pulse",
+   "t": 3.1,
+   "dur": 0.5
+  },
+  {
+   "layer": "croissant",
+   "move": "wobble",
+   "t": 4.3,
+   "dur": 1.0,
+   "anchor": "bottom"
+  },
+  {
+   "layer": "croissant",
+   "move": "sag",
+   "t": 5.5,
+   "dur": 0.6,
+   "amount": 0.06
+  },
+  {
+   "layer": "croissant",
+   "move": "dim",
+   "t": 6.6,
+   "dur": 0.6,
+   "amount": 0.4
+  },
+  {
+   "layer": "popcorn",
+   "move": "jump",
+   "t": 7.6,
+   "dur": 0.7,
+   "amount": 140
+  },
+  {
+   "layer": "popcorn",
+   "move": "grow",
+   "t": 8.6,
+   "dur": 0.8,
+   "amount": 0.1
+  },
+  {
+   "layer": "popcorn",
+   "move": "float",
+   "t": 9.4,
+   "dur": 2.6,
+   "amount": 8,
+   "period": 1.6
+  }
+ ],
+ "sprites": [
+  {
+   "from": "kernels",
+   "at": "popcorn",
+   "t": 1.0,
+   "sprite": 0,
+   "dx": -160,
+   "h": 420
+  },
+  {
+   "from": "kernels",
+   "at": "popcorn",
+   "t": 7.9,
+   "sprite": 1,
+   "dx": -260,
+   "h": 520
+  },
+  {
+   "from": "kernels",
+   "at": "popcorn",
+   "t": 8.3,
+   "sprite": 2,
+   "dx": 140,
+   "h": 600
+  },
+  {
+   "from": "kernels",
+   "at": "popcorn",
+   "t": 8.8,
+   "sprite": 3,
+   "dx": -60,
+   "h": 700
+  }
+ ],
+ "hud": {
+  "caption_y": 0.66,
+  "bars": {
+   "show": [
+    0.0,
+    10.5
+   ],
+   "max": 170,
+   "title": "FULLNESS · 2 HOURS",
+   "rows": [
+    {
+     "label": "CROISSANT",
+     "value": 47,
+     "fill": [
+      4.4,
+      5.4
+     ],
+     "lose": 5.5
+    },
+    {
+     "label": "POPCORN",
+     "value": 154,
+     "fill": [
+      7.4,
+      8.6
+     ],
+     "win": 8.6
+    }
+   ]
+  },
+  "slams": [
+   {
+    "from": 0.2,
+    "to": 2.5,
+    "text": "CROISSANT OR POPCORN?",
+    "y": 0.43
+   },
+   {
+    "from": 2.5,
+    "to": 4.0,
+    "text": "PICK ONE",
+    "y": 0.43,
+    "ring": true
+   },
+   {
+    "from": 4.4,
+    "to": 6.8,
+    "text": "CROISSANT 47",
+    "y": 0.27,
+    "accent": "47"
+   },
+   {
+    "from": 7.4,
+    "to": 10.3,
+    "text": "POPCORN 154",
+    "y": 0.27,
+    "accent": "154"
+   }
+  ]
+ }
+}
