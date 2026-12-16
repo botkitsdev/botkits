@@ -12,6 +12,7 @@ The pack names these skills, already in this repo:
 
 - [botkits-photo-relight](../../skills/video/botkits-photo-relight/)
 - [botkits-shorts-reframe](../../skills/video/botkits-shorts-reframe/)
+- [botkits-city-reconstruction](../../skills/video/botkits-city-reconstruction/)
 - [botkits-video-plan-page](../../skills/video/botkits-video-plan-page/)
 
 ## What it does

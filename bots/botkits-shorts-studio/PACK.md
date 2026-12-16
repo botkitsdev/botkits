@@ -11,6 +11,7 @@ skills:
   - botkits-nano-banana-video
   - botkits-shorts-reframe
   - botkits-video-plan-page
+  - botkits-city-reconstruction
 ---
 
 # Shorts studio
@@ -40,6 +41,7 @@ When the user must choose (which route fits their material, which caption set, r
 - **botkits-photo-relight:** one AI-made night photo becomes a video where its lights switch off and on and orbs relight the scene.
 - **botkits-nano-banana-video:** one AI-made photo cut into layers becomes a Short where the camera moves in depth and each object jumps, sags or pops, with an optional "A or B" bar chart.
 - **botkits-shorts-reframe:** a 16:9 clip becomes a 1080x1920 Short with a fixed crop and checked length.
+- **botkits-city-reconstruction:** build a 3D location shot when a script calls for a real city. Check framing in the requested aspect ratio.
 - **botkits-video-plan-page:** a script becomes one page with an animatic and a shot list to approve before any rendering.
 
 Load the skill that matches the material. Do not invent a parallel method.
