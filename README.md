@@ -141,6 +141,17 @@ npx skills add https://github.com/cursor/plugins/tree/main/pstack/skills/make-bo
 
 The CLI installs skills for agents such as Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and Grok Build. Grok Bot, the ChatGPT app, ChatGPT dots and Meta Muse are not on its agent list. For those, see [Use a skill in other bots](AGENTS.md#use-a-skill-in-other-bots). Tool access still depends on the bot environment.
 
+### Claude Code (plugin)
+
+This repo is a Claude Code plugin marketplace. Install all 48 skills at once:
+
+~~~text
+/plugin marketplace add botkitsdev/botkits
+/plugin install botkits@botkits
+~~~
+
+Skills load as `botkits:<skill-name>`. To get updates, run `/plugin marketplace update botkits`.
+
 ### Try it
 
 After you load `botkits-no-ai-slop`:

@@ -1,0 +1,11 @@
+{
+  "name": "botkits",
+  "version": "1.0.0",
+  "description": "BotKits (48 free MIT skills, 3 bot packs) for Claude Code: writing, social copy, SEO, ads, design, images, engineering, video and YouTube skills.",
+  "author": { "name": "Dani Acosta", "url": "https://botkits.dev" },
+  "homepage": "https://botkits.dev",
+  "repository": "https://github.com/botkitsdev/botkits",
+  "license": "MIT",
+  "keywords": ["agent-skills", "claude-code", "skills", "writing", "copywriting", "seo", "ads", "design", "engineering", "video", "youtube"],
+  "skills": "./.agents/skills/"
+}
