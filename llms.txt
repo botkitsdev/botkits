@@ -1,0 +1,95 @@
+# BotKits
+
+> Free, MIT-licensed SKILL.md skills by Dani Acosta for any agent that supports the Agent Skills format. 49 skills in 10 categories, plus 4 bot packs.
+
+Install all skills in Claude Code with one command: `/plugin marketplace add botkitsdev/botkits`. Each skill is one plain Markdown file. Nothing posts or spends without the owner's approval.
+
+- [catalog.json](https://github.com/botkitsdev/botkits/blob/main/catalog.json): machine-readable index (id, triggers, inputs, outputs, requires, tier)
+- [README](https://github.com/botkitsdev/botkits/blob/main/README.md): overview, tool requirements and credits
+- [BotKits Premium](https://botkits.dev/premium): tested, ready-to-run kits for some free skills
+
+## Ads
+
+- [botkits-whetstone-signal](https://github.com/botkitsdev/botkits/blob/main/skills/ads/botkits-whetstone-signal/SKILL.md): Use this when ad campaigns that let the platform pick the audience (Meta Advantage+, Google Performance Max, Google Demand Gen, or similar) bring plenty of cheap leads, signups, or clicks that rarely turn into revenue.
+
+## Bots
+
+- [botkits-design-a-grok-bot](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-design-a-grok-bot/SKILL.md): Use this when designing or creating a new Grok Bot.
+- [botkits-event-wake-plan](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-event-wake-plan/SKILL.md): Use this before you let an agent wake up on its own when something happens (a webhook, a stream, a timer or a poll).
+- [botkits-make-bot-ui](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-make-bot-ui/SKILL.md): Use to give a Grok Bot its own clickable page or dashboard that wakes it through a webhook routine, including safe handling of the sender key and sharing the page over Tailscale.
+- [botkits-overheard](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-overheard/SKILL.md): Core instructions on every turn: voice, first-run interview, day-two starter menu, sources, digests, anti-jobs.
+- [botkits-overheard-setup](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-overheard-setup/SKILL.md): First-run watch-list interview.
+- [botkits-routine-healthcheck](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-routine-healthcheck/SKILL.md): Use when auditing Grok Bot routines for token waste, offering a fleet checkup after template import, deciding cadence, or running the standing routine-healthcheck wake.
+- [botkits-skill-upgrade-check](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-skill-upgrade-check/SKILL.md): Use this before you accept a new version of a skill, or before you switch the model that runs it.
+- [botkits-transcript-healthcheck](https://github.com/botkitsdev/botkits/blob/main/skills/bots/botkits-transcript-healthcheck/SKILL.md): Use when auditing Grok Bot fleet transcripts for user friction, proposing new skills/bots/routines from repeated corrections, or running the standing transcript-healthcheck routine.
+
+## Design
+
+- [botkits-design-taste-frontend](https://github.com/botkitsdev/botkits/blob/main/skills/design/botkits-design-taste-frontend/SKILL.md): Use when building a landing page, portfolio, or marketing site from a brief, so the result looks chosen for this subject instead of like a template.
+- [botkits-diagram-design](https://github.com/botkitsdev/botkits/blob/main/skills/design/botkits-diagram-design/SKILL.md): use this when creating explainer diagrams (architecture, sequence, process, cards for posts) as HTML/SVG/PNG so they are branded and not ranking-dashboard slop.
+- [botkits-motion-picker](https://github.com/botkitsdev/botkits/blob/main/skills/design/botkits-motion-picker/SKILL.md): use this when choosing one animation library for a page, a diagram, or a short clip, and when applying the calm, snappy, or playful timing numbers.
+- [botkits-redesign-existing-projects](https://github.com/botkitsdev/botkits/blob/main/skills/design/botkits-redesign-existing-projects/SKILL.md): Use when improving the design of a site or app that already exists.
+
+## Engineering
+
+- [botkits-agent-text-audit](https://github.com/botkitsdev/botkits/blob/main/skills/engineering/botkits-agent-text-audit/SKILL.md): Use this when you audit AGENTS.md, skills, cursor rules or architecture docs, or ask what instruction text earns its context window.
+- [botkits-engineering-playbook](https://github.com/botkitsdev/botkits/blob/main/skills/engineering/botkits-engineering-playbook/SKILL.md): Standing principles for delegating code to cloud agents and supervising PRs to merge.
+- [botkits-mcp-tool-surface-review](https://github.com/botkitsdev/botkits/blob/main/skills/engineering/botkits-mcp-tool-surface-review/SKILL.md): Use this when you build or adopt an MCP server and want its tool list reviewed.
+- [botkits-show-me](https://github.com/botkitsdev/botkits/blob/main/skills/engineering/botkits-show-me/SKILL.md): use this when opening or rewriting a pull request description, or when the user needs a visual explanation of code shape, flow, or structure.
+- [botkits-system-design-explorer](https://github.com/botkitsdev/botkits/blob/main/skills/engineering/botkits-system-design-explorer/SKILL.md): Use this when you must explain a system design to a review panel, an interview or a team.
+
+## Images
+
+- [botkits-chatgpt-images-browser-playbook](https://github.com/botkitsdev/botkits/blob/main/skills/images/botkits-chatgpt-images-browser-playbook/SKILL.md): Needs Grok Bot or a browser agent.
+- [botkits-scene-detail-board](https://github.com/botkitsdev/botkits/blob/main/skills/images/botkits-scene-detail-board/SKILL.md): Use this when you want one portrait image that pairs a real-looking photo of a scene, place, product or person with a grid of small hand-sketched tiles, each showing one detail from that photo.
+
+## Publishing
+
+- [botkits-kdp-book](https://github.com/botkitsdev/botkits/blob/main/skills/publishing/botkits-kdp-book/SKILL.md): Use this when planning, building, QA-checking, or preparing one print-ready Amazon KDP paperback from scratch: niche positioning, 7-keyword metadata, trim/bleed/spine PDF specs, 160px thumbnail and page-by-page visual QA, and pre-publish KDP upload guardrails.
+
+## SEO
+
+- [botkits-aeo-geo-site](https://github.com/botkitsdev/botkits/blob/main/skills/seo/botkits-aeo-geo-site/SKILL.md): use this when building or updating a website for SEO plus AEO/GEO (AI assistants, ChatGPT, Copilot, Gemini) so pages are machine-readable, intent-clear, and citable.
+- [botkits-ai-citation-sources](https://github.com/botkitsdev/botkits/blob/main/skills/seo/botkits-ai-citation-sources/SKILL.md): use this when AI answers (ChatGPT, Copilot, Gemini, Perplexity, AI Overviews) cite third-party pages instead of your site for prompts you care about, and you need to list those sources and pick a draft-only action for each one.
+- [botkits-ai-search-gap-loop](https://github.com/botkitsdev/botkits/blob/main/skills/seo/botkits-ai-search-gap-loop/SKILL.md): use this when you want a site to show up more in Google and in AI answers (ChatGPT, Copilot, Gemini, Perplexity, AI Overviews) and need a repeatable loop: map buyer decisions to queries and prompts, measure both channels, diagnose each lost prompt, make one change, rerun, and log the result.
+- [botkits-exact-match-intent-seo](https://github.com/botkitsdev/botkits/blob/main/skills/seo/botkits-exact-match-intent-seo/SKILL.md): use this when choosing domains, URL slugs, titles, or H1s for SEO.
+- [botkits-markdown-twin](https://github.com/botkitsdev/botkits/blob/main/skills/seo/botkits-markdown-twin/SKILL.md): Use this when adding a clean markdown twin for one HTML page: a .md copy at the same path, a rel=alternate type=text/markdown link, and one line for it in /llms.txt.
+
+## Video
+
+- [botkits-city-reconstruction](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-city-reconstruction/SKILL.md): Use this when you want to reconstruct a city or landmark in 3D from maps, terrain and historical evidence.
+- [botkits-nano-banana-video](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-nano-banana-video/SKILL.md): Use this when you want a vertical Short that moves from one AI-made photo: the camera pushes and swings in 2.5D while the objects in it jump, bounce, sag, wobble, spin, pop in and throw small bits, with an optional "A or B" bar chart and captions.
+- [botkits-photo-relight](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-photo-relight/SKILL.md): Use this when you want a short video where one AI-made photo gets relit: its lights switch off one by one, glowing orbs light the dark, lamps come back on, with rain, fog and a security-cam mode.
+- [botkits-shorts-reframe](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-shorts-reframe/SKILL.md): Use this when turning a 16:9 video into 9:16 with a fixed center crop, scaling to 1080x1920, keeping the audio, and checking duration and resolution.
+- [botkits-video-plan-page](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-video-plan-page/SKILL.md): Use this before you render a video, when the script is written and someone has to approve it.
+
+## Writing
+
+- [botkits-coach](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-coach/SKILL.md): Use this when a draft needs a structural read before line-edit: thesis, arc, and teach test first, style second.
+- [botkits-draft](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-draft/SKILL.md): Use this when writing or expanding an article one section at a time, with the writer's approval between sections.
+- [botkits-no-ai-slop](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-no-ai-slop/SKILL.md): Load first for any text that will be published (X posts and replies, Reddit comments, LinkedIn, ads, site, PRs).
+- [botkits-outline](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-outline/SKILL.md): Use this when turning a seed, interview, or set of facts into a writing plan before drafting an article.
+- [botkits-ship-post](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-ship-post/SKILL.md): Use when something just shipped (a merged PR, a release, a deploy, a week of commits) and you want one build-in-public post for X, plus a Reddit draft if asked.
+- [botkits-social-copywriting](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-social-copywriting/SKILL.md): Use this when writing or adapting copy for X or LinkedIn so it matches the platform instead of sounding like a press release.
+- [botkits-source-check](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-source-check/SKILL.md): Use this after drafting an article, before publish, to verify every factual claim and statistic against a named source.
+- [botkits-storytelling-hooks](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-storytelling-hooks/SKILL.md): Use this when writing a storytelling hook for a post.
+- [botkits-top-edit](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-top-edit/SKILL.md): Use this as the last mechanical pass before publishing, to screen AI tells and house-style misses that a slop word-list can skip.
+- [botkits-x-article](https://github.com/botkitsdev/botkits/blob/main/skills/writing/botkits-x-article/SKILL.md): Use this when writing or rewriting an X Article (long-form on x.com/i/article), with images between sections, a first-line hook, and no invented numbers.
+
+## YouTube
+
+- [botkits-channel-performance-page](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-channel-performance-page/SKILL.md): Use this when you want one channel's recent YouTube results on a single visual page.
+- [botkits-thumbnail-maker](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-thumbnail-maker/SKILL.md): Use this when you need to make or revise a YouTube thumbnail.
+- [botkits-youtube-channel-analysis](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-youtube-channel-analysis/SKILL.md): Use this to analyse one YouTube channel, yours or a competitor's, from public data.
+- [botkits-youtube-monetization-plan](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-youtube-monetization-plan/SKILL.md): Use this when a YouTube channel wants a week-by-week plan to reach the YouTube Partner Program thresholds.
+- [botkits-youtube-niche-report](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-youtube-niche-report/SKILL.md): Use this to study what wins in a YouTube niche before planning videos.
+- [botkits-youtube-title-formats](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-youtube-title-formats/SKILL.md): Use when writing, rewriting or testing a YouTube title: pick a format family, draft several original titles, then gate them against YouTube Help (accuracy, length, searchable vs intriguing) and, when the channel is eligible, Studio A/B tests scored by watch time.
+- [botkits-youtube-title-thumbnail-set](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-youtube-title-thumbnail-set/SKILL.md): Use this when one YouTube video or Short needs its title and thumbnail chosen.
+- [botkits-youtube-video-structure](https://github.com/botkitsdev/botkits/blob/main/skills/youtube/botkits-youtube-video-structure/SKILL.md): Use when planning the part order and time slots of an adult-channel YouTube video or Short, after the angle and before the script: hook, three bodies, open loops, two CTAs, then a retention check after upload.
+
+## Bot packs
+
+- [botkits-agent-tooling-coach](https://github.com/botkitsdev/botkits/blob/main/bots/botkits-agent-tooling-coach/PACK.md): Use this when you want a bot that reviews an agent's tools, plans how it wakes on events, checks a skill or model change, or audits agent-facing instruction text.
+- [botkits-kdp-publisher](https://github.com/botkitsdev/botkits/blob/main/bots/botkits-kdp-publisher/PACK.md): Use this when you want a bot that prepares one print-ready Amazon KDP paperback end-to-end: brief, 7-keyword metadata, exact trim/bleed/spine math, 160px thumbnail and page-by-page visual QA, and pre-publish checks.
+- [botkits-shorts-studio](https://github.com/botkitsdev/botkits/blob/main/bots/botkits-shorts-studio/PACK.md): Use this when you want a bot that makes one vertical Short from what you already have: a single photo it relights or animates, a 16:9 clip it reframes, or a script it turns into a plan page to approve first.
+- [botkits-youtube-growth-coach](https://github.com/botkitsdev/botkits/blob/main/bots/botkits-youtube-growth-coach/PACK.md): Use this when you want a YouTube growth coach bot: it studies what wins in a niche, writes a week-by-week pace plan to the Partner Program thresholds, picks a title and thumbnail pair for one video, and makes the thumbnail image.
