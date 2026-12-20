@@ -1,0 +1,1069 @@
+{
+  "schema_version": "1.0",
+  "name": "BotKits",
+  "owner": "Dani Acosta",
+  "homepage": "https://botkits.dev",
+  "repository": "https://github.com/botkitsdev/botkits",
+  "license": "MIT",
+  "generated_from": "skills/*/*/SKILL.md, bots/*/PACK.md (.github/scripts/gen-catalog.py)",
+  "marketplace_install": "/plugin marketplace add botkitsdev/botkits",
+  "premium_url": "https://botkits.dev/premium",
+  "skill_count": 49,
+  "pack_count": 4,
+  "skills": [
+    {
+      "id": "botkits-whetstone-signal",
+      "name": "Whetstone Signal",
+      "category": "ads",
+      "description": "Use this when ad campaigns that let the platform pick the audience (Meta Advantage+, Google Performance Max, Google Demand Gen, or similar) bring plenty of cheap leads, signups, or clicks that rarely turn into revenue. Helps you choose the conversion event the algorithm should chase, score and send back higher quality conversions, and check the results against your own backend numbers. Also use it when setting up a new automated campaign and deciding what to optimize for.",
+      "triggers": [
+        "Use this when ad campaigns that let the platform pick the audience (Meta Advantage+, Google Performance Max, Google Demand Gen, or similar) bring plenty of cheap leads, signups, or clicks that rarely turn into revenue",
+        "Also use it when setting up a new automated campaign and deciding what to optimize for"
+      ],
+      "inputs": [
+        "Platforms and campaign types in use, and current bid strategy",
+        "Funnel stages with weekly counts for the last 4 to 8 weeks",
+        "Where truth lives",
+        "How long it takes a typical lead to reach a paid or high value outcome",
+        "Average deal or customer value, and how much it varies",
+        "Tracking already in place",
+        "Consent setup",
+        "Who the product is for, and whether any of it is aimed at children"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/ads/botkits-whetstone-signal/SKILL.md"
+    },
+    {
+      "id": "botkits-design-a-grok-bot",
+      "name": "Design a Grok Bot",
+      "category": "bots",
+      "description": "Needs Grok Bot. Use this when designing or creating a new Grok Bot. Ask a few preference questions, write a tight persona, CreateAgent, then verify against the live profile. Coding bots use pstack / poteto-mode as the quality bar. On a fresh install, run setup-pstack first and ensure healthcheck routines exist.",
+      "triggers": [
+        "Use this when designing or creating a new Grok Bot"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Ask a few preference questions, write a tight persona, CreateAgent, then verify against the live profile"
+      ],
+      "requires": [
+        "Grok Bot",
+        "pstack"
+      ],
+      "tier": "free",
+      "path": "skills/bots/botkits-design-a-grok-bot/SKILL.md"
+    },
+    {
+      "id": "botkits-event-wake-plan",
+      "name": "Event wake plan",
+      "category": "bots",
+      "description": "Use this before you let an agent wake up on its own when something happens (a webhook, a stream, a timer or a poll). It plans the trigger, the duplicate check, what the agent may do alone, what needs a human tap, and how the event text is kept as data. It returns one plan file and a hostile test event. It does not set up the trigger.",
+      "triggers": [
+        "Use this before you let an agent wake up on its own when something happens (a webhook, a stream, a timer or a poll)"
+      ],
+      "inputs": [
+        "What should wake the agent",
+        "Where the event comes from",
+        "Who can write that event's text",
+        "What the agent does when it wakes",
+        "Can the trigger reach a public address",
+        "Who is told, and how"
+      ],
+      "outputs": [
+        "It returns one plan file and a hostile test event"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/bots/botkits-event-wake-plan/SKILL.md"
+    },
+    {
+      "id": "botkits-make-bot-ui",
+      "name": "Make a bot UI",
+      "category": "bots",
+      "description": "Needs Grok Bot. Use to give a Grok Bot its own clickable page or dashboard that wakes it through a webhook routine, including safe handling of the sender key and sharing the page over Tailscale.",
+      "triggers": [
+        "Use to give a Grok Bot its own clickable page or dashboard that wakes it through a webhook routine, including safe handling of the sender key and sharing the page over Tailscale"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "Grok Bot"
+      ],
+      "tier": "free",
+      "path": "skills/bots/botkits-make-bot-ui/SKILL.md"
+    },
+    {
+      "id": "botkits-overheard",
+      "name": "Overheard",
+      "category": "bots",
+      "description": "Needs Grok Bot. Core instructions on every turn: voice, first-run interview, day-two starter menu, sources, digests, anti-jobs.",
+      "triggers": [
+        "Core instructions on every turn: voice, first-run interview, day-two starter menu, sources, digests, anti-jobs"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "Grok Bot"
+      ],
+      "tier": "free",
+      "path": "skills/bots/botkits-overheard/SKILL.md"
+    },
+    {
+      "id": "botkits-overheard-setup",
+      "name": "Overheard setup",
+      "category": "bots",
+      "description": "Needs Grok Bot. First-run watch-list interview. Also use when the user wants to reconfigure names, brands, URLs, or sources.",
+      "triggers": [
+        "Also use when the user wants to reconfigure names, brands, URLs, or sources"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "Grok Bot"
+      ],
+      "tier": "free",
+      "path": "skills/bots/botkits-overheard-setup/SKILL.md"
+    },
+    {
+      "id": "botkits-routine-healthcheck",
+      "name": "Routine healthcheck",
+      "category": "bots",
+      "description": "Needs Grok Bot. Use when auditing Grok Bot routines for token waste, offering a fleet checkup after template import, deciding cadence, or running the standing routine-healthcheck wake.",
+      "triggers": [
+        "Use when auditing Grok Bot routines for token waste, offering a fleet checkup after template import, deciding cadence, or running the standing routine-healthcheck wake"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "Grok Bot"
+      ],
+      "tier": "free",
+      "path": "skills/bots/botkits-routine-healthcheck/SKILL.md"
+    },
+    {
+      "id": "botkits-skill-upgrade-check",
+      "name": "Skill upgrade check",
+      "category": "bots",
+      "description": "Use this before you accept a new version of a skill, or before you switch the model that runs it. It pins the current version, writes 5 small test tasks with the expected result, runs them before and after, and returns a keep or hold verdict. It checks behavior, not wording.",
+      "triggers": [
+        "Use this before you accept a new version of a skill, or before you switch the model that runs it"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "It pins the current version, writes 5 small test tasks with the expected result, runs them before and after, and returns a keep or hold verdict"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/bots/botkits-skill-upgrade-check/SKILL.md"
+    },
+    {
+      "id": "botkits-transcript-healthcheck",
+      "name": "Transcript healthcheck",
+      "category": "bots",
+      "description": "Needs Grok Bot. Use when auditing Grok Bot fleet transcripts for user friction, proposing new skills/bots/routines from repeated corrections, or running the standing transcript-healthcheck routine.",
+      "triggers": [
+        "Use when auditing Grok Bot fleet transcripts for user friction, proposing new skills/bots/routines from repeated corrections, or running the standing transcript-healthcheck routine"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Proposals, biggest first, each tagged skill, bot, or routine, with its count and one quoted line as evidence",
+        "Bots with nothing to report, on one line"
+      ],
+      "requires": [
+        "Grok Bot"
+      ],
+      "tier": "free",
+      "path": "skills/bots/botkits-transcript-healthcheck/SKILL.md"
+    },
+    {
+      "id": "botkits-design-taste-frontend",
+      "name": "Design taste: frontend",
+      "category": "design",
+      "description": "Use when building a landing page, portfolio, or marketing site from a brief, so the result looks chosen for this subject instead of like a template. Reads the brief, plans tokens, builds, then checks the rendered page.",
+      "triggers": [
+        "Use when building a landing page, portfolio, or marketing site from a brief, so the result looks chosen for this subject instead of like a template",
+        "Reads the brief, plans tokens, builds, then checks the rendered page"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Reads the brief, plans tokens, builds, then checks the rendered page"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/design/botkits-design-taste-frontend/SKILL.md"
+    },
+    {
+      "id": "botkits-diagram-design",
+      "name": "Diagram design",
+      "category": "design",
+      "description": "use this when creating explainer diagrams (architecture, sequence, process, cards for posts) as HTML/SVG/PNG so they are branded and not ranking-dashboard slop.",
+      "triggers": [
+        "use this when creating explainer diagrams (architecture, sequence, process, cards for posts) as HTML/SVG/PNG so they are branded and not ranking-dashboard slop"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "A single HTML file with inline SVG and CSS, no external requests",
+        "SVG has a <title> and <desc> for screen readers",
+        "PNG export at 2x for posts and ads"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/design/botkits-diagram-design/SKILL.md"
+    },
+    {
+      "id": "botkits-motion-picker",
+      "name": "Motion picker",
+      "category": "design",
+      "description": "use this when choosing one animation library for a page, a diagram, or a short clip, and when applying the calm, snappy, or playful timing numbers. Keeps motion to one moment, names the license, and honors reduced motion.",
+      "triggers": [
+        "use this when choosing one animation library for a page, a diagram, or a short clip, and when applying the calm, snappy, or playful timing numbers"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/design/botkits-motion-picker/SKILL.md"
+    },
+    {
+      "id": "botkits-redesign-existing-projects",
+      "name": "Redesign existing projects",
+      "category": "design",
+      "description": "Use when improving the design of a site or app that already exists. Audits the live pages, ranks the problems by impact, and fixes them in small reviewable steps on the current stack without breaking features.",
+      "triggers": [
+        "Use when improving the design of a site or app that already exists"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/design/botkits-redesign-existing-projects/SKILL.md"
+    },
+    {
+      "id": "botkits-agent-text-audit",
+      "name": "Agent text audit",
+      "category": "engineering",
+      "description": "Use this when you audit AGENTS.md, skills, cursor rules or architecture docs, or ask what instruction text earns its context window. It inventories claims, turns enforceable rules into lints or tests, and runs a blinded ablation before any text is kept. It does not delete files until you approve.",
+      "triggers": [
+        "Use this when you audit AGENTS.md, skills, cursor rules or architecture docs, or ask what instruction text earns its context window"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "The inventory table (file, bytes, claim counts per bucket)",
+        "The checks you added, and the prose they replace",
+        "The pre-registered prune rule",
+        "The scorecard",
+        "Instruction files or skills that were never opened",
+        "Where extra text helped, and where it hurt",
+        "What the prune rule says to drop, and a deletion list for the user to approve",
+        "Recurring failure modes, each turned into a test or a lint, not a new paragraph of instructions"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/engineering/botkits-agent-text-audit/SKILL.md"
+    },
+    {
+      "id": "botkits-engineering-playbook",
+      "name": "Engineering playbook",
+      "category": "engineering",
+      "description": "Standing principles for delegating code to cloud agents and supervising PRs to merge. Use on every ship or watch.",
+      "triggers": [
+        "Use on every ship or watch"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "Grok Bot",
+        "cloud agent"
+      ],
+      "tier": "free",
+      "path": "skills/engineering/botkits-engineering-playbook/SKILL.md"
+    },
+    {
+      "id": "botkits-mcp-tool-surface-review",
+      "name": "MCP tool surface review",
+      "category": "engineering",
+      "description": "Use this when you build or adopt an MCP server and want its tool list reviewed. It reads the tool definitions, checks each tool against a fixed list (size of the job, typed input and output, read and write split, auth, result size), and returns a findings table with a fix for each. It reviews design. It does not run the server's tools.",
+      "triggers": [
+        "Use this when you build or adopt an MCP server and want its tool list reviewed"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "It reads the tool definitions, checks each tool against a fixed list (size of the job, typed input and output, read and write split, auth, result size), and returns a findings table with a fix for each"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/engineering/botkits-mcp-tool-surface-review/SKILL.md"
+    },
+    {
+      "id": "botkits-show-me",
+      "name": "botkits-show-me",
+      "category": "engineering",
+      "description": "use this when opening or rewriting a pull request description, or when the user needs a visual explanation of code shape, flow, or structure. Keep PR bodies easy to scan with the smallest clear diagram.",
+      "triggers": [
+        "use this when opening or rewriting a pull request description, or when the user needs a visual explanation of code shape, flow, or structure"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/engineering/botkits-show-me/SKILL.md"
+    },
+    {
+      "id": "botkits-system-design-explorer",
+      "name": "System design explorer",
+      "category": "engineering",
+      "description": "Use this when you must explain a system design to a review panel, an interview or a team. It builds one self-contained HTML page with decision cards, an animated architecture diagram, stepped walkthroughs and a drill-down sheet for every box. It works as a keyboard talk and as a page people read alone. For one static diagram, use botkits-diagram-design.",
+      "triggers": [
+        "Use this when you must explain a system design to a review panel, an interview or a team"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "It builds one self-contained HTML page with decision cards, an animated architecture diagram, stepped walkthroughs and a drill-down sheet for every box"
+      ],
+      "requires": [
+        "Playwright"
+      ],
+      "tier": "free-with-premium-upgrade",
+      "path": "skills/engineering/botkits-system-design-explorer/SKILL.md"
+    },
+    {
+      "id": "botkits-chatgpt-images-browser-playbook",
+      "name": "ChatGPT Images browser playbook",
+      "category": "images",
+      "description": "Needs Grok Bot or a browser agent. Use when generating stills on chatgpt.com with a signed-in browser session. Images UI only, one still per dispatch, no API keys, no cookie scraping, no sleep-poll loops. Session-only; hand the box to the owner for login/2FA.",
+      "triggers": [
+        "Use when generating stills on chatgpt.com with a signed-in browser session"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "Grok Bot",
+        "signed-in browser"
+      ],
+      "tier": "free",
+      "path": "skills/images/botkits-chatgpt-images-browser-playbook/SKILL.md"
+    },
+    {
+      "id": "botkits-scene-detail-board",
+      "name": "Scene detail board",
+      "category": "images",
+      "description": "Use this when you want one portrait image that pairs a real-looking photo of a scene, place, product or person with a grid of small hand-sketched tiles, each showing one detail from that photo. Plans the details, the palette and the layout, then writes a plain-text image prompt and checks the result. Text in the image stays short, because image models misspell words.",
+      "triggers": [
+        "Use this when you want one portrait image that pairs a real-looking photo of a scene, place, product or person with a grid of small hand-sketched tiles, each showing one detail from that photo"
+      ],
+      "inputs": [
+        "Where it goes"
+      ],
+      "outputs": [
+        "Plans the details, the palette and the layout, then writes a plain-text image prompt and checks the result"
+      ],
+      "requires": [
+        "image model"
+      ],
+      "tier": "free",
+      "path": "skills/images/botkits-scene-detail-board/SKILL.md"
+    },
+    {
+      "id": "botkits-kdp-book",
+      "name": "Amazon KDP paperback starter",
+      "category": "publishing",
+      "description": "Use this when planning, building, QA-checking, or preparing one print-ready Amazon KDP paperback from scratch: niche positioning, 7-keyword metadata, trim/bleed/spine PDF specs, 160px thumbnail and page-by-page visual QA, and pre-publish KDP upload guardrails.",
+      "triggers": [
+        "Use this when planning, building, QA-checking, or preparing one print-ready Amazon KDP paperback from scratch: niche positioning, 7-keyword metadata, trim/bleed/spine PDF specs, 160px thumbnail and page-by-page visual QA, and pre-publish KDP upload guardrails"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free-with-premium-upgrade",
+      "path": "skills/publishing/botkits-kdp-book/SKILL.md"
+    },
+    {
+      "id": "botkits-aeo-geo-site",
+      "name": "AEO / GEO site (Microsoft + execution)",
+      "category": "seo",
+      "description": "use this when building or updating a website for SEO plus AEO/GEO (AI assistants, ChatGPT, Copilot, Gemini) so pages are machine-readable, intent-clear, and citable.",
+      "triggers": [
+        "use this when building or updating a website for SEO plus AEO/GEO (AI assistants, ChatGPT, Copilot, Gemini) so pages are machine-readable, intent-clear, and citable"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free-with-premium-upgrade",
+      "path": "skills/seo/botkits-aeo-geo-site/SKILL.md"
+    },
+    {
+      "id": "botkits-ai-citation-sources",
+      "name": "AI citation sources",
+      "category": "seo",
+      "description": "use this when AI answers (ChatGPT, Copilot, Gemini, Perplexity, AI Overviews) cite third-party pages instead of your site for prompts you care about, and you need to list those sources and pick a draft-only action for each one.",
+      "triggers": [
+        "use this when AI answers (ChatGPT, Copilot, Gemini, Perplexity, AI Overviews) cite third-party pages instead of your site for prompts you care about, and you need to list those sources and pick a draft-only action for each one"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/seo/botkits-ai-citation-sources/SKILL.md"
+    },
+    {
+      "id": "botkits-ai-search-gap-loop",
+      "name": "AI search gap loop",
+      "category": "seo",
+      "description": "use this when you want a site to show up more in Google and in AI answers (ChatGPT, Copilot, Gemini, Perplexity, AI Overviews) and need a repeatable loop: map buyer decisions to queries and prompts, measure both channels, diagnose each lost prompt, make one change, rerun, and log the result.",
+      "triggers": [
+        "use this when you want a site to show up more in Google and in AI answers (ChatGPT, Copilot, Gemini, Perplexity, AI Overviews) and need a repeatable loop: map buyer decisions to queries and prompts, measure both channels, diagnose each lost prompt, make one change, rerun, and log the result"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/seo/botkits-ai-search-gap-loop/SKILL.md"
+    },
+    {
+      "id": "botkits-exact-match-intent-seo",
+      "name": "Exact-match intent SEO (EMD lesson)",
+      "category": "seo",
+      "description": "use this when choosing domains, URL slugs, titles, or H1s for SEO. Exact Match Domain (EMD) lessons and the safer brand-domain equivalent.",
+      "triggers": [
+        "use this when choosing domains, URL slugs, titles, or H1s for SEO"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/seo/botkits-exact-match-intent-seo/SKILL.md"
+    },
+    {
+      "id": "botkits-markdown-twin",
+      "name": "Markdown twin",
+      "category": "seo",
+      "description": "Use this when adding a clean markdown twin for one HTML page: a .md copy at the same path, a rel=alternate type=text/markdown link, and one line for it in /llms.txt.",
+      "triggers": [
+        "Use this when adding a clean markdown twin for one HTML page: a .md copy at the same path, a rel=alternate type=text/markdown link, and one line for it in /llms.txt"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free-with-premium-upgrade",
+      "path": "skills/seo/botkits-markdown-twin/SKILL.md"
+    },
+    {
+      "id": "botkits-city-reconstruction",
+      "name": "Historical city reconstruction",
+      "category": "video",
+      "description": "Use this when you want to reconstruct a city or landmark in 3D from maps, terrain and historical evidence. Build a dated Blender scene and plan a film. Mark guesses where sources run out.",
+      "triggers": [
+        "Use this when you want to reconstruct a city or landmark in 3D from maps, terrain and historical evidence"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Build a dated Blender scene and plan a film"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/video/botkits-city-reconstruction/SKILL.md"
+    },
+    {
+      "id": "botkits-nano-banana-video",
+      "name": "Nano Banana video",
+      "category": "video",
+      "description": "Use this when you want a vertical Short that moves from one AI-made photo: the camera pushes and swings in 2.5D while the objects in it jump, bounce, sag, wobble, spin, pop in and throw small bits, with an optional \"A or B\" bar chart and captions. Turns a photo, its depth map, a clean plate and one transparent layer per object into a 1080x1920 MP4. No video model. Needs an image model that edits a photo without moving it.",
+      "triggers": [
+        "Use this when you want a vertical Short that moves from one AI-made photo: the camera pushes and swings in 2.5D while the objects in it jump, bounce, sag, wobble, spin, pop in and throw small bits, with an optional \"A or B\" bar chart and captions"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Turns a photo, its depth map, a clean plate and one transparent layer per object into a 1080x1920 MP4"
+      ],
+      "requires": [
+        "Python 3",
+        "ffmpeg",
+        "Pillow",
+        "numpy",
+        "OpenCV",
+        "soundfile",
+        "kokoro-onnx",
+        "image model"
+      ],
+      "tier": "free",
+      "path": "skills/video/botkits-nano-banana-video/SKILL.md"
+    },
+    {
+      "id": "botkits-photo-relight",
+      "name": "Photo relight",
+      "category": "video",
+      "description": "Use this when you want a short video where one AI-made photo gets relit: its lights switch off one by one, glowing orbs light the dark, lamps come back on, with rain, fog and a security-cam mode. Turns one photo plus a few image edits into light layers, a three.js page and a 1080x1920 MP4. Needs an image model that edits a photo without moving it.",
+      "triggers": [
+        "Use this when you want a short video where one AI-made photo gets relit: its lights switch off one by one, glowing orbs light the dark, lamps come back on, with rain, fog and a security-cam mode"
+      ],
+      "inputs": [
+        "Number of lights"
+      ],
+      "outputs": [
+        "Turns one photo plus a few image edits into light layers, a three.js page and a 1080x1920 MP4"
+      ],
+      "requires": [
+        "Python 3",
+        "ffmpeg",
+        "numpy",
+        "OpenCV",
+        "scikit-image",
+        "Node.js",
+        "Playwright",
+        "three.js",
+        "image model"
+      ],
+      "tier": "free",
+      "path": "skills/video/botkits-photo-relight/SKILL.md"
+    },
+    {
+      "id": "botkits-shorts-reframe",
+      "name": "Shorts reframe",
+      "category": "video",
+      "description": "Use this when turning a 16:9 video into 9:16 with a fixed center crop, scaling to 1080x1920, keeping the audio, and checking duration and resolution.",
+      "triggers": [
+        "Use this when turning a 16:9 video into 9:16 with a fixed center crop, scaling to 1080x1920, keeping the audio, and checking duration and resolution"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [
+        "ffmpeg",
+        "ffprobe"
+      ],
+      "tier": "free-with-premium-upgrade",
+      "path": "skills/video/botkits-shorts-reframe/SKILL.md"
+    },
+    {
+      "id": "botkits-video-plan-page",
+      "name": "Video Plan Page",
+      "category": "video",
+      "description": "Use this before you render a video, when the script is written and someone has to approve it. It turns a script file into one self-contained HTML page with a playable animatic (timed captions, a HUD, key frames or \"to paint\" cards), a scrubbable timeline, the hook versions, the shot list, title and thumbnail options, the order of work, and the open choices with a copy-ready approval reply. Use it to get a yes on the plan before you spend time or GPU on shots.",
+      "triggers": [
+        "Use this before you render a video, when the script is written and someone has to approve it",
+        "Use it to get a yes on the plan before you spend time or GPU on shots"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "It turns a script file into one self-contained HTML page with a playable animatic (timed captions, a HUD, key frames or \"to paint\" cards), a scrubbable timeline, the hook versions, the shot list, title and thumbnail options, the order of work, and the open choices with a copy-ready approval reply"
+      ],
+      "requires": [
+        "Python 3",
+        "Pillow",
+        "Playwright"
+      ],
+      "tier": "free",
+      "path": "skills/video/botkits-video-plan-page/SKILL.md"
+    },
+    {
+      "id": "botkits-coach",
+      "name": "Coach",
+      "category": "writing",
+      "description": "Use this when a draft needs a structural read before line-edit: thesis, arc, and teach test first, style second.",
+      "triggers": [
+        "Use this when a draft needs a structural read before line-edit: thesis, arc, and teach test first, style second"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Gate result, then total out of 35 with one line per axis",
+        "What already works, quoted",
+        "Top three problems, structural ones first, each with a quoted line and a before/after sketch",
+        "One question you would ask the writer in person"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-coach/SKILL.md"
+    },
+    {
+      "id": "botkits-draft",
+      "name": "Draft",
+      "category": "writing",
+      "description": "Use this when writing or expanding an article one section at a time, with the writer's approval between sections. Never writes the whole piece at once.",
+      "triggers": [
+        "Use this when writing or expanding an article one section at a time, with the writer's approval between sections"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Never writes the whole piece at once"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-draft/SKILL.md"
+    },
+    {
+      "id": "botkits-no-ai-slop",
+      "name": "No AI slop",
+      "category": "writing",
+      "description": "Load first for any text that will be published (X posts and replies, Reddit comments, LinkedIn, ads, site, PRs). Edits out AI-writing tells with the smallest change that works, or flags them without rewriting. Matches the writer's own published voice, never adds facts, and checks every number, name, and negation survived the edit.",
+      "triggers": [
+        "Load first for any text that will be published (X posts and replies, Reddit comments, LinkedIn, ads, site, PRs)"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-no-ai-slop/SKILL.md"
+    },
+    {
+      "id": "botkits-outline",
+      "name": "Outline",
+      "category": "writing",
+      "description": "Use this when turning a seed, interview, or set of facts into a writing plan before drafting an article.",
+      "triggers": [
+        "Use this when turning a seed, interview, or set of facts into a writing plan before drafting an article"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-outline/SKILL.md"
+    },
+    {
+      "id": "botkits-ship-post",
+      "name": "Ship post",
+      "category": "writing",
+      "description": "Use when something just shipped (a merged PR, a release, a deploy, a week of commits) and you want one build-in-public post for X, plus a Reddit draft if asked. Starts from the git history, asks the owner one question, picks the one change a user would notice, and allows no number the commits or the owner can't back. Drafts only.",
+      "triggers": [
+        "Use when something just shipped (a merged PR, a release, a deploy, a week of commits) and you want one build-in-public post for X, plus a Reddit draft if asked"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-ship-post/SKILL.md"
+    },
+    {
+      "id": "botkits-social-copywriting",
+      "name": "Social copywriting",
+      "category": "writing",
+      "description": "Use this when writing or adapting copy for X or LinkedIn so it matches the platform instead of sounding like a press release.",
+      "triggers": [
+        "Use this when writing or adapting copy for X or LinkedIn so it matches the platform instead of sounding like a press release"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-social-copywriting/SKILL.md"
+    },
+    {
+      "id": "botkits-source-check",
+      "name": "Source check",
+      "category": "writing",
+      "description": "Use this after drafting an article, before publish, to verify every factual claim and statistic against a named source.",
+      "triggers": [
+        "Use this after drafting an article, before publish, to verify every factual claim and statistic against a named source"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-source-check/SKILL.md"
+    },
+    {
+      "id": "botkits-storytelling-hooks",
+      "name": "Storytelling hooks",
+      "category": "writing",
+      "description": "Use this when writing a storytelling hook for a post. You get a hook in your own words, with every blank filled by a real fact. Do not copy another writer's hooks.",
+      "triggers": [
+        "Use this when writing a storytelling hook for a post"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-storytelling-hooks/SKILL.md"
+    },
+    {
+      "id": "botkits-top-edit",
+      "name": "Top edit",
+      "category": "writing",
+      "description": "Use this as the last mechanical pass before publishing, to screen AI tells and house-style misses that a slop word-list can skip.",
+      "triggers": [
+        "Use this as the last mechanical pass before publishing, to screen AI tells and house-style misses that a slop word-list can skip"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/writing/botkits-top-edit/SKILL.md"
+    },
+    {
+      "id": "botkits-x-article",
+      "name": "X Article",
+      "category": "writing",
+      "description": "Use this when writing or rewriting an X Article (long-form on x.com/i/article), with images between sections, a first-line hook, and no invented numbers.",
+      "triggers": [
+        "Use this when writing or rewriting an X Article (long-form on x.com/i/article), with images between sections, a first-line hook, and no invented numbers"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free-with-premium-upgrade",
+      "path": "skills/writing/botkits-x-article/SKILL.md"
+    },
+    {
+      "id": "botkits-channel-performance-page",
+      "name": "Channel performance page",
+      "category": "youtube",
+      "description": "Use this when you want one channel's recent YouTube results on a single visual page. Turns a YouTube Studio CSV export into a self-contained HTML page: totals tiles, winner and miss chips, Shorts \"% stayed\" bars and long-video CTR bars. One channel, one export, no browser automation and no login.",
+      "triggers": [
+        "Use this when you want one channel's recent YouTube results on a single visual page"
+      ],
+      "inputs": [
+        "Channel name"
+      ],
+      "outputs": [
+        "Winner and miss chips",
+        "Shorts: % stayed",
+        "Long videos: CTR"
+      ],
+      "requires": [
+        "Python 3"
+      ],
+      "tier": "free",
+      "path": "skills/youtube/botkits-channel-performance-page/SKILL.md"
+    },
+    {
+      "id": "botkits-thumbnail-maker",
+      "name": "YouTube thumbnail maker",
+      "category": "youtube",
+      "description": "Use this when you need to make or revise a YouTube thumbnail. It picks a composition, writes a tool-agnostic prompt, and renders 1280×720 with the first available image tool, plus one thumbnail (or an A/B pair only when Made for kids is no) and a pass/fail check. Text is 2 or 3 big words, never a \"NO ___?\" question.",
+      "triggers": [
+        "Use this when you need to make or revise a YouTube thumbnail"
+      ],
+      "inputs": [
+        "Topic, one sentence",
+        "Thumbnail concept",
+        "On-image words",
+        "Proof in the video"
+      ],
+      "outputs": [
+        "It picks a composition, writes a tool-agnostic prompt, and renders 1280×720 with the first available image tool, plus one thumbnail (or an A/B pair only when Made for kids is no) and a pass/fail check"
+      ],
+      "requires": [
+        "image model"
+      ],
+      "tier": "free",
+      "path": "skills/youtube/botkits-thumbnail-maker/SKILL.md"
+    },
+    {
+      "id": "botkits-youtube-channel-analysis",
+      "name": "YouTube channel analysis",
+      "category": "youtube",
+      "description": "Use this to analyse one YouTube channel, yours or a competitor's, from public data. Give a handle or URL. It scores every video against the channel's own median, reads upload cadence, length mix, title and thumbnail patterns, Shorts versus long-form, the likely search or browse lane and a rough RPM band, then ends with 3 to 5 ideas. Needs yt-dlp. It reads public numbers only and cannot see impressions, CTR or retention.",
+      "triggers": [
+        "Use this to analyse one YouTube channel, yours or a competitor's, from public data"
+      ],
+      "inputs": [
+        "The channel handle or URL",
+        "Whose channel it is",
+        "The niche, in one word from data/rpm-bands.json (default"
+      ],
+      "outputs": [
+        "report.md from the helper",
+        "analysis.md with your patterns and gaps",
+        "ideas.md with the 3 to 5 ideas"
+      ],
+      "requires": [
+        "Python 3",
+        "yt-dlp",
+        "Pillow"
+      ],
+      "tier": "free",
+      "path": "skills/youtube/botkits-youtube-channel-analysis/SKILL.md"
+    },
+    {
+      "id": "botkits-youtube-monetization-plan",
+      "name": "YouTube monetization plan",
+      "category": "youtube",
+      "description": "Use this when a YouTube channel wants a week-by-week plan to reach the YouTube Partner Program thresholds. It sizes the gap from the real numbers, checks the pace against your weekly hours, and writes one plan file with weekly targets, a review rule and a policy checklist. It does not promise a date or an income.",
+      "triggers": [
+        "Use this when a YouTube channel wants a week-by-week plan to reach the YouTube Partner Program thresholds"
+      ],
+      "inputs": [
+        "Channel niche, one line",
+        "Subscribers today",
+        "Qualified watch hours, last 12 months",
+        "Qualified Shorts views, last 90 days",
+        "Hours per week the user can spend on videos",
+        "Uploads so far, and how long one video takes to make"
+      ],
+      "outputs": [
+        "It sizes the gap from the real numbers, checks the pace against your weekly hours, and writes one plan file with weekly targets, a review rule and a policy checklist"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/youtube/botkits-youtube-monetization-plan/SKILL.md"
+    },
+    {
+      "id": "botkits-youtube-niche-report",
+      "name": "YouTube Niche Report",
+      "category": "youtube",
+      "description": "Use this to study what wins in a YouTube niche before planning videos. It pulls the top videos and Shorts of 20 to 30 similar channels with yt-dlp (read-only), screens out everything off-niche with a language model, breaks the rest down by topic, format, hook, structure and title shape, scores each video against its own channel's median, and builds one self-contained, filterable HTML report with a ranked leaderboard, idea teardowns and a \"make these next\" batch. Also use it to compare your own channel with the leaders, or to re-check a niche a few weeks later.",
+      "triggers": [
+        "Use this to study what wins in a YouTube niche before planning videos",
+        "Also use it to compare your own channel with the leaders, or to re-check a niche a few weeks later"
+      ],
+      "inputs": [
+        "The niche in one sentence",
+        "Seed channels",
+        "Search queries",
+        "The keep rule",
+        "Topic clusters",
+        "Structures and hook types",
+        "Their own channel",
+        "What \"recent\" means"
+      ],
+      "outputs": [
+        "It pulls the top videos and Shorts of 20 to 30 similar channels with yt-dlp (read-only), screens out everything off-niche with a language model, breaks the rest down by topic, format, hook, structure and title shape, scores each video against its own channel's median, and builds one self-contained, filterable HTML report with a ranked leaderboard, idea teardowns and a \"make these next\" batch"
+      ],
+      "requires": [
+        "yt-dlp",
+        "ffmpeg",
+        "Pillow"
+      ],
+      "tier": "free",
+      "path": "skills/youtube/botkits-youtube-niche-report/SKILL.md"
+    },
+    {
+      "id": "botkits-youtube-title-formats",
+      "name": "YouTube title formats",
+      "category": "youtube",
+      "description": "Use when writing, rewriting or testing a YouTube title: pick a format family, draft several original titles, then gate them against YouTube Help (accuracy, length, searchable vs intriguing) and, when the channel is eligible, Studio A/B tests scored by watch time.",
+      "triggers": [
+        "Use when writing, rewriting or testing a YouTube title: pick a format family, draft several original titles, then gate them against YouTube Help (accuracy, length, searchable vs intriguing) and, when the channel is eligible, Studio A/B tests scored by watch time"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/youtube/botkits-youtube-title-formats/SKILL.md"
+    },
+    {
+      "id": "botkits-youtube-title-thumbnail-set",
+      "name": "YouTube title and thumbnail set",
+      "category": "youtube",
+      "description": "Use this when one YouTube video or Short needs its title and thumbnail chosen. It writes 10 honest titles, 3 thumbnail concepts with a few words each, scores them against one fixed list, and returns a ranked pick plus a phone-size check. It will not write a title the video does not deliver.",
+      "triggers": [
+        "Use this when one YouTube video or Short needs its title and thumbnail chosen"
+      ],
+      "inputs": [
+        "Topic, one sentence",
+        "The one thing the viewer gets",
+        "Real proof available",
+        "Words to avoid"
+      ],
+      "outputs": [
+        "It writes 10 honest titles, 3 thumbnail concepts with a few words each, scores them against one fixed list, and returns a ranked pick plus a phone-size check"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/youtube/botkits-youtube-title-thumbnail-set/SKILL.md"
+    },
+    {
+      "id": "botkits-youtube-video-structure",
+      "name": "YouTube video structure",
+      "category": "youtube",
+      "description": "Use when planning the part order and time slots of an adult-channel YouTube video or Short, after the angle and before the script: hook, three bodies, open loops, two CTAs, then a retention check after upload. Not for writing lines or picking the offer. Never for kids channels.",
+      "triggers": [
+        "Use when planning the part order and time slots of an adult-channel YouTube video or Short, after the angle and before the script: hook, three bodies, open loops, two CTAs, then a retention check after upload"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "The hook line repeats a title or thumbnail word",
+        "Every body has an evidence type",
+        "Every loop closes in the part it names",
+        "At most 2 loops are open at once",
+        "No CTA sits in the first 30 s of a long video",
+        "Each part falls within 10% of its slot (plus or minus)"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/youtube/botkits-youtube-video-structure/SKILL.md"
+    }
+  ],
+  "packs": [
+    {
+      "id": "botkits-agent-tooling-coach",
+      "name": "Agent tooling coach",
+      "description": "Use this when you want a bot that reviews an agent's tools, plans how it wakes on events, checks a skill or model change, or audits agent-facing instruction text. It reviews and plans. It does not write server code, turn on a webhook, accept an upgrade, or delete files without approval.",
+      "skills": [
+        "botkits-agent-text-audit",
+        "botkits-event-wake-plan",
+        "botkits-mcp-tool-surface-review",
+        "botkits-skill-upgrade-check"
+      ],
+      "tier": "free",
+      "path": "bots/botkits-agent-tooling-coach/PACK.md"
+    },
+    {
+      "id": "botkits-kdp-publisher",
+      "name": "KDP publisher (starter)",
+      "description": "Use this when you want a bot that prepares one print-ready Amazon KDP paperback end-to-end: brief, 7-keyword metadata, exact trim/bleed/spine math, 160px thumbnail and page-by-page visual QA, and pre-publish checks. It never publishes, changes prices, or spends on ads without explicit approval.",
+      "skills": [
+        "botkits-kdp-book"
+      ],
+      "tier": "free-with-premium-upgrade",
+      "path": "bots/botkits-kdp-publisher/PACK.md"
+    },
+    {
+      "id": "botkits-shorts-studio",
+      "name": "Shorts studio",
+      "description": "Use this when you want a bot that makes one vertical Short from what you already have: a single photo it relights or animates, a 16:9 clip it reframes, or a script it turns into a plan page to approve first. It makes and checks the file. It does not upload, post or pick the title.",
+      "skills": [
+        "botkits-city-reconstruction",
+        "botkits-nano-banana-video",
+        "botkits-photo-relight",
+        "botkits-shorts-reframe",
+        "botkits-video-plan-page"
+      ],
+      "tier": "free",
+      "path": "bots/botkits-shorts-studio/PACK.md"
+    },
+    {
+      "id": "botkits-youtube-growth-coach",
+      "name": "YouTube growth coach",
+      "description": "Use this when you want a YouTube growth coach bot: it studies what wins in a niche, writes a week-by-week pace plan to the Partner Program thresholds, picks a title and thumbnail pair for one video, and makes the thumbnail image. It does not upload, buy views or promise a date.",
+      "skills": [
+        "botkits-shorts-reframe",
+        "botkits-thumbnail-maker",
+        "botkits-youtube-monetization-plan",
+        "botkits-youtube-niche-report",
+        "botkits-youtube-title-thumbnail-set"
+      ],
+      "tier": "free",
+      "path": "bots/botkits-youtube-growth-coach/PACK.md"
+    }
+  ]
+}
