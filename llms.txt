@@ -1,6 +1,6 @@
 # BotKits
 
-> Free, MIT-licensed SKILL.md skills by Dani Acosta for any agent that supports the Agent Skills format. 49 skills in 10 categories, plus 4 bot packs.
+> Free, MIT-licensed SKILL.md skills by Dani Acosta for any agent that supports the Agent Skills format. 50 skills in 10 categories, plus 4 bot packs.
 
 Install all skills in Claude Code with one command: `/plugin marketplace add botkitsdev/botkits`. Each skill is one plain Markdown file. Nothing posts or spends without the owner's approval.
 
@@ -46,6 +46,7 @@ Install all skills in Claude Code with one command: `/plugin marketplace add bot
 ## Publishing
 
 - [botkits-kdp-book](https://github.com/botkitsdev/botkits/blob/main/skills/publishing/botkits-kdp-book/SKILL.md): Use this when planning, building, QA-checking, or preparing one print-ready Amazon KDP paperback from scratch: niche positioning, 7-keyword metadata, trim/bleed/spine PDF specs, 160px thumbnail and page-by-page visual QA, and pre-publish KDP upload guardrails.
+- [botkits-microbiz-leverage-gate](https://github.com/botkitsdev/botkits/blob/main/skills/publishing/botkits-microbiz-leverage-gate/SKILL.md): Use this when picking or reviewing small online business ideas (a site, tool, directory, newsletter, or template pack) and you want only ideas that can keep earning without your hours.
 
 ## SEO
 

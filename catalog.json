@@ -8,7 +8,7 @@
   "generated_from": "skills/*/*/SKILL.md, bots/*/PACK.md (.github/scripts/gen-catalog.py)",
   "marketplace_install": "/plugin marketplace add botkitsdev/botkits",
   "premium_url": "https://botkits.dev/premium",
-  "skill_count": 49,
+  "skill_count": 50,
   "pack_count": 4,
   "skills": [
     {
@@ -435,6 +435,24 @@
       "requires": [],
       "tier": "free-with-premium-upgrade",
       "path": "skills/publishing/botkits-kdp-book/SKILL.md"
+    },
+    {
+      "id": "botkits-microbiz-leverage-gate",
+      "name": "Micro-business leverage gate",
+      "category": "publishing",
+      "description": "Use this when picking or reviewing small online business ideas (a site, tool, directory, newsletter, or template pack) and you want only ideas that can keep earning without your hours. Scores each idea on lever, edge, a 30-day smallest version, monetization, weakest point, and long-game fit, then ranks 3 and red-teams the top pick. It does not post, publish, price, or spend.",
+      "triggers": [
+        "Use this when picking or reviewing small online business ideas (a site, tool, directory, newsletter, or template pack) and you want only ideas that can keep earning without your hours"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Guidance applied to the task in chat"
+      ],
+      "requires": [],
+      "tier": "free",
+      "path": "skills/publishing/botkits-microbiz-leverage-gate/SKILL.md"
     },
     {
       "id": "botkits-aeo-geo-site",
