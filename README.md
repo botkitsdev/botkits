@@ -9,7 +9,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/botkitsdev/botkits?labelColor=14181B&color=2340C4" alt="MIT license"></a>
   <a href="https://github.com/botkitsdev/botkits/stargazers"><img src="https://img.shields.io/github/stars/botkitsdev/botkits?style=flat&labelColor=14181B&color=F6F7F3" alt="GitHub stars"></a>
-  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-48-F6F7F3?labelColor=14181B" alt="48 skills"></a>
+  <a href="#all-skills"><img src="https://img.shields.io/badge/skills-49-F6F7F3?labelColor=14181B" alt="49 skills"></a>
   <a href="https://botkits.dev"><img src="https://img.shields.io/badge/botkits.dev-2340C4?labelColor=14181B&color=2340C4" alt="botkits.dev"></a>
 </p>
 
@@ -261,6 +261,12 @@ updates. Show the evidence. Propose changes before applying them.
 | [botkits-chatgpt-images-browser-playbook](skills/images/botkits-chatgpt-images-browser-playbook/) | Generate still images through a signed-in ChatGPT browser session. |
 | [botkits-scene-detail-board](skills/images/botkits-scene-detail-board/) | Pair a photo with a grid of hand sketches of its details, in one portrait image. |
 
+### Publishing
+
+| Skill | What it does |
+| --- | --- |
+| [botkits-kdp-book](skills/publishing/botkits-kdp-book/) | Launch one clean, print-ready Amazon KDP paperback: brief, 7-keyword metadata, trim/bleed/spine math, 160 px thumbnail and visual QA, and pre-publish guardrails. |
+
 ## Bots
 
 A bot is a pack: a persona, the skills it uses, optional routines, and a short getting-started chat. Load a bot's `PACK.md`, then install the skills it lists. The format is in [AGENTS.md](AGENTS.md#bot-packs).
@@ -270,6 +276,7 @@ A bot is a pack: a persona, the skills it uses, optional routines, and a short g
 | [botkits-agent-tooling-coach](bots/botkits-agent-tooling-coach/) | Review an agent's tools, plan how it wakes on events, check a skill or model change, and audit agent-facing instruction text. It does not turn anything on or delete files without approval. |
 | [botkits-youtube-growth-coach](bots/botkits-youtube-growth-coach/) | Study a niche, plan an honest pace to the Partner Program thresholds, pick a title and thumbnail pair, and make the thumbnail image. It does not upload or promise a date. |
 | [botkits-shorts-studio](bots/botkits-shorts-studio/) | Make one checked 1080x1920 Short from a photo it relights, a 16:9 clip it reframes, or a script it turns into a plan page first. It does not upload, post or write titles. |
+| [botkits-kdp-publisher](bots/botkits-kdp-publisher/) | Take one Amazon KDP paperback from brief and 7-keyword metadata through trim/bleed/spine math, 160 px thumbnail and visual QA, to pre-publish sign-off. It does not publish or spend on ads without approval. |
 
 ## Renamed skills
 
@@ -354,6 +361,7 @@ Every skill above is free and complete. A Premium kit is the tested, ready-to-ru
 | AEO Kit (Markdown Twins + YouTube Watch Pages) | [botkits-markdown-twin](skills/seo/botkits-markdown-twin/) publishes a clean markdown copy of one page and lists it in /llms.txt. | The Cloudflare Worker router (content negotiation) and the YouTube watch page builder. | $24 | [Get the kit](https://daniacostaai.gumroad.com/l/wzalwo) |
 | Shorts Builder Kit | [botkits-shorts-reframe](skills/video/botkits-shorts-reframe/) crops a 16:9 video to a 1080x1920 Short and checks it. | Eased pan and zoom, a loudness check and a jitter check. | $14 | [Get the kit](https://daniacostaai.gumroad.com/l/ommvol) |
 | X Article Writer | [botkits-x-article](skills/writing/botkits-x-article/) turns rough notes into an X Article with section images. | Tested templates and a worked example. | $7 | [Get the kit](https://daniacostaai.gumroad.com/l/lzowtl) |
+| KDP Publisher Studio (`botkits-kdp-publisher`) | [botkits-kdp-book](skills/publishing/botkits-kdp-book/) specs, checks, and prepares one print-ready KDP paperback end-to-end. | Automated Python spine/wrap & PDF preflight scripts, multi-language art separation, A+ Content specs, and Amazon Ads harvest/scale playbook. | Premium | [Get BotKits Premium](https://botkits.dev/premium) |
 
 ## Contribute
 
