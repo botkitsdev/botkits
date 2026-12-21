@@ -150,7 +150,48 @@ This repo is a Claude Code plugin marketplace. Install all 50 skills at once:
 /plugin install botkits@botkits
 ~~~
 
-Skills load as `botkits:<skill-name>`. To get updates, run `/plugin marketplace update botkits`.
+Skills load as `botkits:<skill-name>`.
+
+**Auto-update.** Third-party marketplaces do not auto-update by default. Turn it on once: run `/plugin`, open **Marketplaces**, select `botkits`, and choose **Enable auto-update**. Claude Code then pulls new versions at startup. Or add this to `~/.claude/settings.json`:
+
+~~~json
+{
+  "extraKnownMarketplaces": {
+    "botkits": {
+      "source": { "source": "github", "repo": "botkitsdev/botkits" },
+      "autoUpdate": true
+    }
+  }
+}
+~~~
+
+To update by hand: `/plugin marketplace update botkits` (or `claude plugin marketplace update botkits` in a terminal), then restart Claude Code.
+
+### Codex (plugin)
+
+Codex CLI reads the same marketplace file. Install all skills as one plugin:
+
+~~~bash
+codex plugin marketplace add botkitsdev/botkits
+codex plugin add botkits@botkits
+~~~
+
+Codex has no auto-update for marketplaces. To update, run `codex plugin marketplace upgrade botkits`.
+
+### Keep `npx skills` installs up to date
+
+Skills that you install with `npx skills add` (Claude Code, Codex and the other agents above) do not update by themselves. Run:
+
+~~~bash
+npx skills update -g -y   # skills in ~/.claude/skills, ~/.agents/skills and other user folders
+npx skills update -p -y   # skills in this project
+~~~
+
+Add `--discover` to also install skills that are new in this repo. To update on a schedule, add a cron job (macOS or Linux), for example every day at 09:00:
+
+~~~text
+0 9 * * * npx -y skills update -g -y --discover >/dev/null 2>&1
+~~~
 
 ### Try it
 
