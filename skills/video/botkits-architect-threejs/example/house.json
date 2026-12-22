@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "name": "Casa Solis (Example Mediterranean Modern Villa)",
+    "units": "meters",
+    "northDeg": 15,
+    "scaleSource": "example 2-story blueprint (13.0 m x 9.0 m ground footprint)",
+    "assumptions": [
+      "Ground floor ceiling height assumed 3.00 m.",
+      "Upper floor ceiling height assumed 2.80 m.",
+      "Flat roof parapet height assumed 0.50 m with dark bronze coping."
+    ]
+  },
+  "site": {
+    "width": 28,
+    "depth": 24,
+    "plinthHeight": 0.30,
+    "terrace": { "x": 0, "z": 6.4, "w": 11.4, "d": 4.0, "material": "travertine" },
+    "pool": { "x": 1.0, "z": 9.8, "w": 8.0, "d": 3.2, "depth": 1.4 },
+    "trees": [
+      { "x": -10.5, "z": -4.5, "height": 5.0, "species": "olive" },
+      { "x": 10.2, "z": -3.0, "height": 6.2, "species": "cypress" },
+      { "x": 10.8, "z": 6.0, "height": 4.6, "species": "olive" },
+      { "x": -9.8, "z": 8.5, "height": 5.5, "species": "cypress" }
+    ]
+  },
+  "materials": {
+    "exteriorStucco": { "color": "#e7e1d6", "roughness": 0.88, "metalness": 0.0, "pattern": "stucco" },
+    "timberSlat": { "color": "#8b603c", "roughness": 0.72, "metalness": 0.0, "pattern": "wood" },
+    "travertine": { "color": "#d9cfc0", "roughness": 0.76, "metalness": 0.0, "pattern": "stone-tile" },
+    "oakFloor": { "color": "#b48a5a", "roughness": 0.62, "metalness": 0.0, "pattern": "wood" },
+    "mullionDark": { "color": "#26292e", "roughness": 0.34, "metalness": 0.78, "pattern": "metal" },
+    "glass": { "color": "#d8eaee", "transmission": 0.86, "ior": 1.5, "roughness": 0.06 }
+  },
+  "levels": [
+    {
+      "index": 0,
+      "name": "Ground Floor",
+      "elevation": 0.30,
+      "ceilingHeight": 3.00,
+      "slabThickness": 0.28,
+      "footprint": [[-6.5, -4.5], [6.5, -4.5], [6.5, 4.5], [-6.5, 4.5]],
+      "rooms": [
+        { "name": "Living and Dining", "bounds": [-6.2, -0.5, 1.8, 4.2], "floorMaterial": "travertine" },
+        { "name": "Kitchen", "bounds": [1.8, -0.5, 6.2, 4.2], "floorMaterial": "travertine" },
+        { "name": "Entry Foyer and Stair", "bounds": [-2.2, -4.2, 2.0, -0.5], "floorMaterial": "travertine" },
+        { "name": "Guest Suite", "bounds": [-6.2, -4.2, -2.2, -0.5], "floorMaterial": "oakFloor" }
+      ],
+      "walls": [
+        {
+          "id": "g_south",
+          "kind": "exterior",
+          "from": [-6.5, 4.5],
+          "to": [6.5, 4.5],
+          "thickness": 0.30,
+          "material": "exteriorStucco",
+          "openings": [
+            { "kind": "slider", "offset": 3.8, "width": 5.2, "sill": 0.0, "head": 2.7, "mullions": 3 },
+            { "kind": "slider", "offset": 10.2, "width": 3.4, "sill": 0.0, "head": 2.7, "mullions": 2 }
+          ]
+        },
+        {
+          "id": "g_north",
+          "kind": "exterior",
+          "from": [-6.5, -4.5],
+          "to": [6.5, -4.5],
+          "thickness": 0.30,
+          "material": "exteriorStucco",
+          "openings": [
+            { "kind": "entry-door", "offset": 6.4, "width": 1.1, "sill": 0.0, "head": 2.35, "material": "timberSlat" },
+            { "kind": "window", "offset": 2.2, "width": 1.8, "sill": 0.9, "head": 2.2, "mullions": 2 }
+          ]
+        },
+        {
+          "id": "g_west",
+          "kind": "exterior",
+          "from": [-6.5, -4.5],
+          "to": [-6.5, 4.5],
+          "thickness": 0.30,
+          "material": "exteriorStucco",
+          "openings": [
+            { "kind": "window", "offset": 6.4, "width": 2.2, "sill": 0.5, "head": 2.6, "mullions": 2 }
+          ]
+        },
+        {
+          "id": "g_east",
+          "kind": "exterior",
+          "from": [6.5, -4.5],
+          "to": [6.5, 4.5],
+          "thickness": 0.30,
+          "material": "timberSlat",
+          "openings": [
+            { "kind": "window", "offset": 6.6, "width": 2.0, "sill": 1.0, "head": 2.2, "mullions": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Upper Floor",
+      "elevation": 3.58,
+      "ceilingHeight": 2.80,
+      "slabThickness": 0.25,
+      "footprint": [[-6.5, -4.5], [4.5, -4.5], [4.5, 3.0], [-6.5, 3.0]],
+      "rooms": [
+        { "name": "Primary Suite", "bounds": [-6.2, -1.0, 0.5, 2.7], "floorMaterial": "oakFloor" },
+        { "name": "Bedroom 2", "bounds": [0.5, -4.2, 4.2, 2.7], "floorMaterial": "oakFloor" }
+      ],
+      "walls": [
+        {
+          "id": "u_south",
+          "kind": "exterior",
+          "from": [-6.5, 3.0],
+          "to": [4.5, 3.0],
+          "thickness": 0.30,
+          "material": "exteriorStucco",
+          "openings": [
+            { "kind": "slider", "offset": 3.2, "width": 4.2, "sill": 0.0, "head": 2.5, "mullions": 3 },
+            { "kind": "window", "offset": 8.6, "width": 2.4, "sill": 0.7, "head": 2.4, "mullions": 2 }
+          ]
+        }
+      ]
+    }
+  ],
+  "roof": {
+    "kind": "flat-parapet",
+    "parapetHeight": 0.50,
+    "overhang": 0.55,
+    "material": "exteriorStucco"
+  },
+  "lighting": {
+    "preset": "golden-hour",
+    "sunAzimuthDeg": 232,
+    "sunElevationDeg": 19
+  },
+  "flyover": {
+    "durationSec": 24,
+    "fps": 30,
+    "beats": [
+      { "t": 0, "pos": [21, 14, 22], "target": [0, 2.8, 0.5], "fov": 38, "mood": "golden-hour" },
+      { "t": 7, "pos": [13, 6.2, 16], "target": [0, 2.4, 1.5], "fov": 36, "mood": "golden-hour" },
+      { "t": 15, "pos": [-11, 4.0, 14], "target": [0.2, 2.2, 2.0], "fov": 35, "mood": "golden-hour" },
+      { "t": 24, "pos": [-3.5, 2.0, 11.2], "target": [0.5, 1.9, 1.2], "fov": 35, "mood": "twilight" }
+    ]
+  }
+}

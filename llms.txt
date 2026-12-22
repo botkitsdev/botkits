@@ -1,6 +1,6 @@
 # BotKits
 
-> Free, MIT-licensed SKILL.md skills by Dani Acosta for any agent that supports the Agent Skills format. 50 skills in 10 categories, plus 4 bot packs.
+> Free, MIT-licensed SKILL.md skills by Dani Acosta for any agent that supports the Agent Skills format. 51 skills in 10 categories, plus 4 bot packs.
 
 Install all skills in Claude Code with one command: `/plugin marketplace add botkitsdev/botkits`. Each skill is one plain Markdown file. Nothing posts or spends without the owner's approval.
 
@@ -58,6 +58,7 @@ Install all skills in Claude Code with one command: `/plugin marketplace add bot
 
 ## Video
 
+- [botkits-architect-threejs](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-architect-threejs/SKILL.md): Use this when turning a 2D floorplan, blueprint, or property photos into a realistic Three.js 3D house and a deterministic flyover MP4 video.
 - [botkits-city-reconstruction](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-city-reconstruction/SKILL.md): Use this when you want to reconstruct a city or landmark in 3D from maps, terrain and historical evidence.
 - [botkits-nano-banana-video](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-nano-banana-video/SKILL.md): Use this when you want a vertical Short that moves from one AI-made photo: the camera pushes and swings in 2.5D while the objects in it jump, bounce, sag, wobble, spin, pop in and throw small bits, with an optional "A or B" bar chart and captions.
 - [botkits-photo-relight](https://github.com/botkitsdev/botkits/blob/main/skills/video/botkits-photo-relight/SKILL.md): Use this when you want a short video where one AI-made photo gets relit: its lights switch off one by one, glowing orbs light the dark, lamps come back on, with rain, fog and a security-cam mode.
