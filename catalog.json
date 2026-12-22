@@ -8,7 +8,7 @@
   "generated_from": "skills/*/*/SKILL.md, bots/*/PACK.md (.github/scripts/gen-catalog.py)",
   "marketplace_install": "/plugin marketplace add botkitsdev/botkits",
   "premium_url": "https://botkits.dev/premium",
-  "skill_count": 50,
+  "skill_count": 51,
   "pack_count": 4,
   "skills": [
     {
@@ -543,6 +543,29 @@
       "requires": [],
       "tier": "free-with-premium-upgrade",
       "path": "skills/seo/botkits-markdown-twin/SKILL.md"
+    },
+    {
+      "id": "botkits-architect-threejs",
+      "name": "Architectural floorplan to Three.js house and flyover",
+      "category": "video",
+      "description": "Use this when turning a 2D floorplan, blueprint, or property photos into a realistic Three.js 3D house and a deterministic flyover MP4 video. Builds a scaled architectural spec, photoreal WebGL2 scene, visual QA stills, and a fixed-timestep render. Needs Node.js, Playwright, three.js, and ffmpeg.",
+      "triggers": [
+        "Use this when turning a 2D floorplan, blueprint, or property photos into a realistic Three.js 3D house and a deterministic flyover MP4 video"
+      ],
+      "inputs": [
+        "A short task brief from the user"
+      ],
+      "outputs": [
+        "Builds a scaled architectural spec, photoreal WebGL2 scene, visual QA stills, and a fixed-timestep render"
+      ],
+      "requires": [
+        "ffmpeg",
+        "Node.js",
+        "Playwright",
+        "three.js"
+      ],
+      "tier": "free",
+      "path": "skills/video/botkits-architect-threejs/SKILL.md"
     },
     {
       "id": "botkits-city-reconstruction",
